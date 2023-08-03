@@ -1,0 +1,70 @@
+tab_config_index#:#Konfiguration
+administrate_tokens#:#Tokens verwalten
+general_configuration#:#Konfiguration
+create_tokens#:#Token erstellen
+
+tool_message#:#Sie haben noch keinen Code eingelöst, der Ihnen zusätzliche Berechtigungen auf der Plattform gibt. Wenn Sie einen solchen Code haben, können Sie ihn hier auf der linken Seite unter "Tools" einlösen.
+
+number_of_tokens#:#Anzahl Tokens
+number_of_tokens_byline#:#Die Anzahl der Token, die erstellt werden sollen.
+reference#:#Rereferenz
+reference_byline#:#Speichern eines Referenztextes zur späteren Identifizierung eines Token-Erstellungsprozesses
+
+action#:#Aktion
+actions#:#Aktionen
+action_byline#:#Die Aktion, die beim Einlösen der Token durchgeführt wird.
+action_1#:#Rollen zuweisen
+role_selection#:#Rollenauswahl
+role_selection_byline#:#Wählen Sie die Rollen aus, die dem Benutzer zugewiesen werden sollen, wenn das Token eingelöst wird.
+
+revoke_scheme#:#Widerrufsschema
+scheme#:#Typ des Schemas
+scheme_byline#:#Wählen Sie das gewünschte Widerrufsschema für das Token aus.
+revoke_scheme_1#:#Unlimitiert
+revoke_scheme_1_byline#:#Durchgeführte Aktionen verfallen nicht und können nicht widerrufen werden.
+revoke_scheme_2#:#Relatives Datum
+revoke_scheme_2_byline#:#Durchgeführte Aktionen werden nach der konfigurierten Anzahl von Tagen/Wochen/Monaten/Jahren widerrufen, d.h. die Personen werden aus den konfigurierten Rollen entfernt.
+revoke_scheme_4#:#Festes Datum
+revoke_scheme_4_byline#:#Durchgeführte Aktionen werden nach dem angegebenen Datum rückgängig gemacht, z. B. werden die Personen aus den konfigurierten Rollen entfernt.
+valid_for#:#Gültig für
+valid_for_byline#:#Die Anzahl der (Einheit), für die das Token gültig ist.
+valid_for_unit#:#Einheit
+valid_for_unit_byline#:#Die Einheit der Anzahl von (X), für die der Token gültig ist.
+valid_for_unit_1#:#Tag(e)
+valid_for_unit_2#:#Woche(n)
+valid_for_unit_3#:#Monat(e)
+valid_for_unit_4#:#Jahr(e)
+valid_to#:#Gültig bis
+valid_to_byline#:#Das Datum, bis zu dem das Token gültig ist.
+check_unlimited#:#Bestätigen Sie die unbegrenzte Gültigkeit (Aktionen können nie widerrufen werden)
+check_unlimited_byline#:#Markieren Sie dieses Feld, um zu bestätigen, dass der Token bis zu seiner Einlösung gültig ist.
+
+tokens#:#Tokens
+token#:#Token
+token_created_on#:#Erstellt am
+amount_of_actions#:#Anzahl Aktionen
+token_delete#:#Token löschen
+edit_actions#:#Aktionen bearbeiten
+edit_revoke_scheme#:#Widerrufsschema bearbeiten
+token_redeemed#:#Eingelöst
+yes#:#Ja
+no#:#Nein
+token_redeemed_on#:#Eingelöst am
+not_yet_redeemed#:#Noch nicht eingelöst
+download_filtered#:#Gefilterte Liste herunterladen
+token_deleted#:#Token gelöscht
+
+redeem_code#:#Code einlösen
+code_field#:#Code
+code_field_byline#:#Geben Sie den Code ein, den Sie erhalten haben, um zusätzliche Funktionen auf der Plattform einzulösen.
+code_invalid#:#Der von Ihnen eingegebene Code ist ungültig.
+msg_back_to#:#Zurück
+
+action_assign_roles_success#:#Die folgenden Rollen wurden erfolgreich zugewiesen
+action_assign_roles_success_revert#:#Die folgenden Rollen wurden erfolgreich entfernt
+until#:#Bis
+
+ilias_codes_migration#:#Derzeit gibt es %s Codes aus der ILIAS-Administration, die in das Plugin importiert werden können. Die Codes in der ILIAS-Administration werden dabei gelöscht. Möchten Sie die Migration starten?
+ilias_codes_migration_start#:#Starte Migration
+ilias_codes_migration_success#:#Die Migration wurde erfolgreich durchgeführt.
+ilias_codes_migration_not_needed#:#Derzeit gibt es in der ILIAS-Administration keine Codes, die in das Plugin importiert werden können.

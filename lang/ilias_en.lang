@@ -1,0 +1,70 @@
+tab_config_index#:#Configuration
+administrate_tokens#:#Administrate Tokens
+general_configuration#:#Configuration
+create_tokens#:#Create Tokens
+
+tool_message#:#You have not yet redeemed a code that gives you additional permissions on the platform. If you have such a code, you can redeem it here on the left under "Tools".
+
+number_of_tokens#:#Number of Tokens
+number_of_tokens_byline#:#The number of tokens that will be created.
+reference#:#Reference
+reference_byline#:#Saving a reference text for later identification of a token creation process
+
+action#:#Action
+actions#:#Actions
+action_byline#:#The action that will be performed on redeeming the tokens.
+action_1#:#Assign Roles
+role_selection#:#Role Selection
+role_selection_byline#:#Select the roles that will be assigned to the user if the token is redeemed.
+
+revoke_scheme#:#Revoke-Scheme
+scheme#:#Revoke-Scheme-Type
+scheme_byline#:#Select the desired revoke scheme for the token.
+revoke_scheme_1#:#Unlimited
+revoke_scheme_1_byline#:#Performed actions do not expire and are never revoked.
+revoke_scheme_2#:#Relative Date
+revoke_scheme_2_byline#:#Actions performed will be revoked after the configured number of days/weeks/months/years date, e.g. the persons will be removed from the configured roles.
+revoke_scheme_4#:#Absolute Date
+revoke_scheme_4_byline#:#Actions performed will be undone after the specified date, e.g. the persons will be removed from the configured roles.
+valid_for#:#Valid for
+valid_for_byline#:#The amount of (X) the token is valid for.
+valid_for_unit#:#Unit
+valid_for_unit_byline#:#The unit of the amount of (X) the token is valid for.
+valid_for_unit_1#:#Day(s)
+valid_for_unit_2#:#Week(s)
+valid_for_unit_3#:#Month(s)
+valid_for_unit_4#:#Year(s)
+valid_to#:#Valid to
+valid_to_byline#:#The date until the token is valid.
+check_unlimited#:#Confirm unlimited Validity (Actions will never be revoked)
+check_unlimited_byline#:#Check this box to confirm that the token is valid until it is redeemed.
+
+tokens#:#Tokens
+token#:#Token
+token_created_on#:#Created on
+amount_of_actions#:#Amount of Actions
+token_delete#:#Delete Token
+edit_actions#:#Edit Actions
+edit_revoke_scheme#:#Edit Revoke-Scheme
+token_redeemed#:#Redeemed
+yes#:#Yes
+no#:#No
+token_redeemed_on#:#Redeemed on
+not_yet_redeemed#:#Not yet redeemed
+download_filtered#:#Download filtered List
+token_deleted#:#Token deleted
+
+redeem_code#:#Redeem Code
+code_field#:#Code
+code_field_byline#:#Enter the code you received to redeem additional features on the platform.
+code_invalid#:#The code you entered is invalid.
+msg_back_to#:#Back
+
+action_assign_roles_success#:#The following roles have been assigned successfully
+action_assign_roles_success_revert#:#The following roles have been removed successfully
+until#:#Until
+
+ilias_codes_migration#:#There are currently %s codes from ILIAS core administration that can be imported into the plugin. The codes in the ILIAS administration are deleted in the process. Do you want to start the migration?
+ilias_codes_migration_start#:#Start migration
+ilias_codes_migration_success#:#The migration was successful.
+ilias_codes_migration_not_needed#:#There are currently no codes in the ILIAS core administration that can be imported into the plugin.
