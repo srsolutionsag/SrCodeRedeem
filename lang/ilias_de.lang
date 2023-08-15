@@ -38,6 +38,7 @@ valid_to#:#Gültig bis
 valid_to_byline#:#Das Datum, bis zu dem das Token gültig ist.
 check_unlimited#:#Bestätigen Sie die unbegrenzte Gültigkeit (Aktionen können nie widerrufen werden)
 check_unlimited_byline#:#Markieren Sie dieses Feld, um zu bestätigen, dass der Token bis zu seiner Einlösung gültig ist.
+unlimited#:#Unbegrenzt
 
 tokens#:#Tokens
 token#:#Token

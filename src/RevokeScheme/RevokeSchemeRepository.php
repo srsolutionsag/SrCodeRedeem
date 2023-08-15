@@ -23,7 +23,7 @@ use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Helper\Serializer;
 use srag\Plugins\SrCodeRedeem\Action\Action;
 use srag\Plugins\SrCodeRedeem\Repository;
-use srag\Plugins\SrCodeRedeem\RevokeScheme\Unlimited\Never;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\Never\Never;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RelativeDate\RelativeDate;
 
 /**
@@ -54,12 +54,12 @@ final class RevokeSchemeRepository implements Repository
         $this->serializer = new Serializer();
     }
 
-    public function blank(): RevokeScheme
+    public function blank() : RevokeScheme
     {
         return new RelativeDate(); // this is the default
     }
 
-    public function store(RevokeScheme $scheme): RevokeScheme
+    public function store(RevokeScheme $scheme) : RevokeScheme
     {
         if ($scheme->getId() === null) {
             return $this->insert($scheme);
@@ -67,7 +67,7 @@ final class RevokeSchemeRepository implements Repository
         return $this->update($scheme);
     }
 
-    private function insert(RevokeScheme $scheme): RevokeScheme
+    private function insert(RevokeScheme $scheme) : RevokeScheme
     {
         $next_id = (int) $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
@@ -81,7 +81,7 @@ final class RevokeSchemeRepository implements Repository
         return $scheme->withId($next_id);
     }
 
-    private function update(RevokeScheme $scheme): RevokeScheme
+    private function update(RevokeScheme $scheme) : RevokeScheme
     {
         $this->db->update(
             self::TABLE_NAME,
@@ -94,7 +94,7 @@ final class RevokeSchemeRepository implements Repository
         return $scheme;
     }
 
-    public function assign(RevokeScheme $revoke_scheme, Action $action): void
+    public function assign(RevokeScheme $revoke_scheme, Action $action) : void
     {
         $this->db->insert(
             self::TABLE_NAME_ASSIGNMENT,
@@ -105,14 +105,14 @@ final class RevokeSchemeRepository implements Repository
         );
     }
 
-    public function divestAll(Action $action): void
+    public function divestAll(Action $action) : void
     {
         foreach ($this->getAssignments($action->getId()) as $revoke_scheme) {
             $this->divest($revoke_scheme, $action);
         }
     }
 
-    public function divest(RevokeScheme $revoke_scheme, Action $action): void
+    public function divest(RevokeScheme $revoke_scheme, Action $action) : void
     {
         $this->db->manipulateF(
             'DELETE FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE revoke_scheme_id = %s AND action_id = %s',
@@ -121,7 +121,7 @@ final class RevokeSchemeRepository implements Repository
         );
     }
 
-    private function getAssignments(int $action_id): array
+    private function getAssignments(int $action_id) : array
     {
         $query = 'SELECT * FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE action_id = %s';
         $result = $this->db->queryF(
@@ -136,12 +136,12 @@ final class RevokeSchemeRepository implements Repository
         return $assignments;
     }
 
-    public function getAssignment(int $action_id): RevokeScheme
+    public function getAssignment(int $action_id) : RevokeScheme
     {
         return $this->getAssignments($action_id)[0] ?? new Never();
     }
 
-    private function get(int $scheme_id): ?RevokeScheme
+    private function get(int $scheme_id) : ?RevokeScheme
     {
         $query = 'SELECT * FROM ' . self::TABLE_NAME . ' WHERE id = %s';
         $result = $this->db->queryF(
@@ -156,7 +156,7 @@ final class RevokeSchemeRepository implements Repository
         return $this->fromDbRow($row);
     }
 
-    private function fromDbRow(array $row): RevokeScheme
+    private function fromDbRow(array $row) : RevokeScheme
     {
         return $this->revoke_scheme_factory->createBySchemeType(
             (int) $row['scheme_type'],

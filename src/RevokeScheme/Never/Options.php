@@ -17,7 +17,7 @@
 
 declare(strict_types=1);
 
-namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Unlimited;
+namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Never;
 
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeOptions;
 use ILIAS\UI\Component\Input\Field\Input;
@@ -37,20 +37,20 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
      */
     private $checked = false;
 
-    public function importData(array $data): void
+    public function importData(array $data) : void
     {
         // nothing to do
         $this->checked = (bool) $data[self::CHECKED];
     }
 
-    public function exportData(): array
+    public function exportData() : array
     {
         return [
             self::CHECKED => $this->checked
         ];
     }
 
-    public function asFormElement(): Input
+    public function asFormElement() : Input
     {
         return $this->fieldFactory()
                     ->checkbox(

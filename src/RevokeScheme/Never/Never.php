@@ -17,7 +17,7 @@
 
 declare(strict_types=1);
 
-namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Unlimited;
+namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Never;
 
 use srag\Plugins\SrCodeRedeem\RevokeScheme\BaseRevokeScheme;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
@@ -44,27 +44,27 @@ class Never extends BaseRevokeScheme implements RevokeScheme
         $this->options = new Options();
     }
 
-    public function getType(): int
+    public function getType() : int
     {
         return SchemeType::UNLIMITED;
     }
 
-    public function getOptions(): SchemeOptions
+    public function getOptions() : SchemeOptions
     {
         return $this->options;
     }
 
-    protected function updateOptionByArray(array $data): void
+    protected function updateOptionByArray(array $data) : void
     {
         $this->options->importData($data);
     }
 
-    public function computeExpiryDate(\DateTimeImmutable $from_date): \DateTimeImmutable
+    public function computeExpiryDate(\DateTimeImmutable $from_date) : \DateTimeImmutable
     {
-        return $from_date->modify('+100 years');
+        return $from_date->modify('+1000 years');
     }
 
-    public function asFormElement(): Input
+    public function asFormElement() : Input
     {
         return $this->fieldFactory()
                     ->group(
@@ -80,14 +80,14 @@ class Never extends BaseRevokeScheme implements RevokeScheme
                         ],
                         $this->translator()->txt('revoke_scheme_' . $this->getType())
                     )->withAdditionalTransformation(
-                $this->createCustomTrafo(function ($data) {
+                        $this->createCustomTrafo(function ($data) {
                     return $this;
                 })
-            );
+                    );
     }
 
-    public function getExpiryDeclaration(Translator $translator): string
+    public function getExpiryDeclaration(Translator $translator) : string
     {
-        return $translator->txt('never');
+        return $translator->txt('unlimited');
     }
 }

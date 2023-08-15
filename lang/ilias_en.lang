@@ -38,6 +38,7 @@ valid_to#:#Valid to
 valid_to_byline#:#The date until the token is valid.
 check_unlimited#:#Confirm unlimited Validity (Actions will never be revoked)
 check_unlimited_byline#:#Check this box to confirm that the token is valid until it is redeemed.
+unlimited#:#Unlimited
 
 tokens#:#Tokens
 token#:#Token
