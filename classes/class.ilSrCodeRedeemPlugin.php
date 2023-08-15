@@ -112,6 +112,7 @@ class ilSrCodeRedeemPlugin extends ilCronHookPlugin
         $container->dic()->database()->dropTable(TokenRepository::TABLE_NAME_ASSIGNMENT, false);
         $container->dic()->database()->dropTable(ActionRepository::TABLE_NAME, false);
         $container->dic()->database()->dropTable(ActionRepository::TABLE_NAME_ASSIGNMENT, false);
+        $container->dic()->database()->dropTable(ActionRepository::TABLE_NAME_LOG, false);
         $container->dic()->database()->dropTable(RevokeSchemeRepository::TABLE_NAME, false);
         $container->dic()->database()->dropTable(RevokeSchemeRepository::TABLE_NAME_ASSIGNMENT, false);
     }
