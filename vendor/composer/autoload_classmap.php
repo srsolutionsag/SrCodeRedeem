@@ -50,6 +50,7 @@ return array(
     'srag\\Plugins\\SrCodeRedeem\\Helper\\Serializer' => $baseDir . '/src/Helper/Serializer.php',
     'srag\\Plugins\\SrCodeRedeem\\Import\\ILIASCodes' => $baseDir . '/src/Import/ILIASCodes.php',
     'srag\\Plugins\\SrCodeRedeem\\Presentation\\Listing\\TokenListing' => $baseDir . '/src/Presentation/Listing/TokenListing.php',
+    'srag\\Plugins\\SrCodeRedeem\\Presentation\\Listing\\TokenListingViewControl' => $baseDir . '/src/Presentation/Listing/TokenListingViewControl.php',
     'srag\\Plugins\\SrCodeRedeem\\Presentation\\PresentationDTO' => $baseDir . '/src/Presentation/PresentationDTO.php',
     'srag\\Plugins\\SrCodeRedeem\\Presentation\\Repository' => $baseDir . '/src/Presentation/Repository.php',
     'srag\\Plugins\\SrCodeRedeem\\Redeem\\RedeemForm' => $baseDir . '/src/Redeem/RedeemForm.php',

@@ -41,10 +41,15 @@ class Repository
     }
 
     /**
-     * @return PresentationDTO[]
+     * @param array $filter_fields
+     * @return \ilDBStatement
      */
-    public function getFilteredData(array $filter_fields) : array
-    {
+    protected function buildQueryResult(
+        array $filter_fields,
+        ?string $order_field = null,
+        ?int $page = null,
+        ?int $limit = null
+    ) : \ilDBStatement {
         $field_list = [
             TokenRepository::TABLE_NAME . '.id' => 'token_id',
             TokenRepository::TABLE_NAME . '.token' => 'token',
@@ -102,18 +107,47 @@ class Repository
         } else {
             $query .= '1';
         }
-        // $query .= ' ORDER BY created DESC';
+
+        if ($order_field !== null) {
+            $query .= ' ORDER BY ' . $order_field . ' DESC';
+        } else {
+            $query .= ' ORDER BY created_at DESC';
+        }
+
+        if ($page !== null && $limit !== null) {
+            $start = ($page) * $limit;
+            $query .= ' LIMIT ' . $start . ', ' . $limit . ' ';
+        }
 
         $res = $this->db->queryF(
             $query,
             $filter_types,
             $filter_values
         );
+        return $res;
+    }
+
+    /**
+     * @return PresentationDTO[]
+     */
+    public function getFilteredData(
+        array $filter_fields,
+        string $order_field,
+        ?int $page = null,
+        ?int $limit = null
+    ) : array {
+        $res = $this->buildQueryResult($filter_fields, $order_field, $page, $limit);
+
         $data = [];
 
         while ($row = $this->db->fetchAssoc($res)) {
             $data[] = new PresentationDTO($row);
         }
         return $data;
+    }
+
+    public function getTotal(array $filter_fields) : int
+    {
+        return $this->buildQueryResult($filter_fields)->numRows();
     }
 }

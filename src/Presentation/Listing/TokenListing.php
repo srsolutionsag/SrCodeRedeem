@@ -27,12 +27,14 @@ use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeExpiryDateComputer;
 use ILIAS\UI\Component\Table\Presentation;
 use ILIAS\UI\Component\Input\Container\Filter\Filter;
 use srag\Plugins\SrCodeRedeem\Presentation\PresentationDTO;
+use ILIAS\UI\Component\ViewControl\Pagination;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
  */
 class TokenListing
 {
+    public const PAGE = 'page';
 
     /**
      * @var \ILIAS\UI\Factory
@@ -58,11 +60,16 @@ class TokenListing
      * @var \ilUIFilterService
      */
     private $filter_service;
+    /**
+     * @var \ILIAS\DI\HTTPServices
+     */
+    private $http;
 
     public function __construct(
         Repositories $repositories
     ) {
         $container = Container::getInstance();
+        $this->http = $container->dic()->http();
         $this->filter_service = $container->dic()->uiService()->filter();
         $this->ui_factory = $container->dic()->ui()->factory();
         $this->repositories = $repositories;
@@ -70,16 +77,24 @@ class TokenListing
         $this->ctrl = $container->dic()->ctrl();
     }
 
-    public function getFilterData(?Filter $filter = null): ?array
+    /**
+     * @return int
+     */
+    protected function determinePage() : int
+    {
+        return (int) ($this->http->request()->getQueryParams()[self::PAGE] ?? 0);
+    }
+
+    public function getFilterData(?Filter $filter = null) : ?array
     {
         return $this->filter_service->getData($filter === null ? $this->getFilter() : $filter);
     }
 
-    public function getFilter(): Filter
+    public function getFilter() : Filter
     {
         return $this->filter_service->standard(
             'token_filter',
-            $this->ctrl->getLinkTargetByClass(\ilSrCrTokenAdministrationGUI::class, 'index'),
+            $this->ctrl->getLinkTargetByClass(\ilSrCrTokenAdministrationGUI::class, 'applyFilter'),
             [
                 'token' => $this->ui_factory->input()->field()->text(
                     $this->translator->txt('token')
@@ -106,9 +121,26 @@ class TokenListing
         );
     }
 
-    public function getTable(
-        Filter $filter = null
-    ): Presentation {
+    private function getPagination(TokenListingViewControl $view) : Pagination
+    {
+        return $this->ui_factory->viewControl()
+                                ->pagination()
+                                ->withCurrentPage($view->getPage())
+                                ->withPageSize($view->getLimit())
+                                ->withTotalEntries(
+                                    $this->repositories->presentation()->getTotal($view->getFilterData())
+                                )
+                                ->withTargetURL(
+                                    $this->ctrl->getLinkTargetByClass(
+                                        \ilSrCrTokenAdministrationGUI::class,
+                                        \ilSrCrTokenAdministrationGUI::CMD_INDEX
+                                    ),
+                                    self::PAGE
+                                );
+    }
+
+    private function getTable(TokenListingViewControl $view) : Presentation
+    {
         return $this->ui_factory->table()
                                 ->presentation(
                                     $this->translator->txt('tokens'),
@@ -117,20 +149,37 @@ class TokenListing
                                 )
                                 ->withData(
                                     $this->repositories->presentation()->getFilteredData(
-                                        $filter === null ? [] : $this->getFilterData($filter)
+                                        $view->getFilterData(),
+                                        $view->getOrderField(),
+                                        $view->getPage(),
+                                        $view->getLimit()
                                     )
                                 );
+    }
+
+    public function getComponents() : array
+    {
+        $filter = $this->getFilter();
+        $filter_data = $this->getFilterData($filter);
+        $view = new TokenListingViewControl($filter_data, $this->determinePage(), 20);
+
+        return [
+            $filter,
+            $this->getTable($view)->withViewControls([
+                $this->getPagination($view)
+            ])
+        ];
     }
 
     /**
      * @return \Closure
      */
-    protected function getMapping(): \Closure
+    protected function getMapping() : \Closure
     {
         return function (
             PresentationRow $row,
             PresentationDTO $dto
-        ): PresentationRow {
+        ) : PresentationRow {
             $created_on = $dto->getCreatedOn() === null
                 ? $this->translator->txt('unknown')
                 : $dto->getCreatedOn()->format('d.m.Y H:i:s');
@@ -178,16 +227,7 @@ class TokenListing
         };
     }
 
-    public function getComponents(): array
-    {
-        $filter = $this->getFilter();
-        return [
-            $filter,
-            $this->getTable($filter)
-        ];
-    }
-
-    private function buildActions(PresentationDTO $token): Standard
+    private function buildActions(PresentationDTO $token) : Standard
     {
         $this->ctrl->setParameterByClass(
             \ilSrCrTokenAdministrationGUI::class,

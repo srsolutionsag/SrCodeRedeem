@@ -94,12 +94,20 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         );
     }
 
+    protected function applyFilter() : void
+    {
+        $listing = new TokenListing($this->repositories);
+        $listing->getFilter();
+        $this->ctrl->setParameter($this, TokenListing::PAGE, 0);
+        $this->ctrl->redirect($this, self::CMD_INDEX);
+    }
+
     protected function downloadFiltered() : void
     {
         $listing = new TokenListing($this->repositories);
         $filter_data = $listing->getFilterData();
 
-        $filtered_data = $this->repositories->presentation()->getFilteredData($filter_data);
+        $filtered_data = $this->repositories->presentation()->getFilteredData($filter_data, 'created_at');
 
         $stream = fopen('php://memory', 'rb+');
 

@@ -65,6 +65,7 @@ class ComposerStaticInitccdf625a1051a75ff5aa9ab612f42b37
         'srag\\Plugins\\SrCodeRedeem\\Helper\\Serializer' => __DIR__ . '/../..' . '/src/Helper/Serializer.php',
         'srag\\Plugins\\SrCodeRedeem\\Import\\ILIASCodes' => __DIR__ . '/../..' . '/src/Import/ILIASCodes.php',
         'srag\\Plugins\\SrCodeRedeem\\Presentation\\Listing\\TokenListing' => __DIR__ . '/../..' . '/src/Presentation/Listing/TokenListing.php',
+        'srag\\Plugins\\SrCodeRedeem\\Presentation\\Listing\\TokenListingViewControl' => __DIR__ . '/../..' . '/src/Presentation/Listing/TokenListingViewControl.php',
         'srag\\Plugins\\SrCodeRedeem\\Presentation\\PresentationDTO' => __DIR__ . '/../..' . '/src/Presentation/PresentationDTO.php',
         'srag\\Plugins\\SrCodeRedeem\\Presentation\\Repository' => __DIR__ . '/../..' . '/src/Presentation/Repository.php',
         'srag\\Plugins\\SrCodeRedeem\\Redeem\\RedeemForm' => __DIR__ . '/../..' . '/src/Redeem/RedeemForm.php',
