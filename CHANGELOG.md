@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.1.0]
+- [FIX] error during reinstall
+- [FEATURE] Pagination on Token Listing
+- [FIX] correct info for Never RevokeScheme
+- [FIX] deleting tokens deassigned all other from revoke scheme
+- [FIX] prepared for non deleting codes
+
 ## [1.0.0]
 - Initial Version which supports assignment of global and local roles
 
