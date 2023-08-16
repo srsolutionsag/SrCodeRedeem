@@ -64,6 +64,10 @@ class ILIASCodes
      * @var \srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository
      */
     private $revoke_scheme_repository;
+    /**
+     * @var bool
+     */
+    private $delete_core_codes = true;
 
     public function __construct()
     {
@@ -76,7 +80,7 @@ class ILIASCodes
         $this->action_factory = $this->container->actionFactory();
     }
 
-    public function count(): int
+    public function count() : int
     {
         if ($this->count !== null) {
             return $this->count;
@@ -86,12 +90,12 @@ class ILIASCodes
         )->numRows();
     }
 
-    public function has(): bool
+    public function has() : bool
     {
         return $this->count() > 0;
     }
 
-    public function migrate(): void
+    public function migrate() : void
     {
         $res = $this->db->query('SELECT * FROM reg_registration_codes WHERE used = 0');
 
@@ -158,11 +162,13 @@ class ILIASCodes
             $this->action_repository->assign($token, $action);
             $this->revoke_scheme_repository->assign($revoke_scheme, $action);
 
-            $this->db->manipulateF(
-                'DELETE FROM reg_registration_codes WHERE code_id = %s',
-                ['integer'],
-                [$row['code_id']]
-            );
+            if ($this->delete_core_codes) {
+                $this->db->manipulateF(
+                    'DELETE FROM reg_registration_codes WHERE code_id = %s',
+                    ['integer'],
+                    [$row['code_id']]
+                );
+            }
         }
     }
 }
