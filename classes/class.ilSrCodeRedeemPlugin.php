@@ -55,7 +55,7 @@ class ilSrCodeRedeemPlugin extends ilCronHookPlugin
             return;
         }
         global $DIC;
-        $this->updateLanguages();
+        // $this->updateLanguages();
         $this->provider_collection = $this->provider_collection instanceof ProviderCollection
             ? $this->provider_collection
             : new PluginProviderCollection();
