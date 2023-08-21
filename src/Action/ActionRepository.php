@@ -119,7 +119,6 @@ final class ActionRepository implements Repository
         RevokeSchemeRepository $revoke_scheme_repository
     ) : void {
         $revoke_scheme = $revoke_scheme_repository->getAssignment($action->getId());
-        $revoke_scheme_repository->divest($revoke_scheme, $action);
 
         $this->db->manipulateF(
             'DELETE FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE token_id = %s AND action_id = %s',
