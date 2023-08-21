@@ -43,18 +43,18 @@ class ilSrCrRedeemGUI extends ilSrCrAbstractGUI
         $this->token_repository = $this->container->repositories()->tokens();
     }
 
-    protected function setupGlobalTemplate(ilGlobalTemplateInterface $template, ilSrCrTabManager $tabs): void
+    protected function setupGlobalTemplate(ilGlobalTemplateInterface $template, ilSrCrTabManager $tabs) : void
     {
         $template->setTitle($this->translator->txt("redeem_code"));
         $tabs->setBackTab($this->getBackTarget());
     }
 
-    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command): bool
+    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command) : bool
     {
         return !$access_handler->isAnonymous();
     }
 
-    protected function index(): void
+    protected function index() : void
     {
         $redeem_form = new RedeemForm(
             $this->container->dic()->ctrl()->getFormAction($this)
@@ -100,10 +100,15 @@ class ilSrCrRedeemGUI extends ilSrCrAbstractGUI
         );
     }
 
-    protected function getBackTarget(): string
+    protected function getBackTarget() : string
     {
-        return $this->container->dic()->http()->request()->getHeader(
+        $referrer = $this->container->dic()->http()->request()->getHeader(
             'referer'
-        )[0] ?? $this->ctrl->getLinkTargetByClass(ilDashboardGUI::class);
+        )[0];
+        if (stripos($referrer, self::class) !== false) {
+            $referrer = null;
+        }
+
+        return $referrer ?? $this->ctrl->getLinkTargetByClass(ilDashboardGUI::class);
     }
 }
