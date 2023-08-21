@@ -90,7 +90,7 @@ class RevokePerformer extends BasePerformer
         foreach ($this->action_repository->getAssignments($token->getId()) as $action) {
             $revoke_scheme = $this->revoke_scheme_repository->getAssignment($action->getId());
             // double check, this has already been checked in the repository. but better twice than never
-            if (!$this->expiry_date->hasExpired($revoke_scheme, $assignment->getRedeemedAt())) {
+            if (!$this->dry_run && !$this->expiry_date->hasExpired($revoke_scheme, $assignment->getRedeemedAt())) {
                 $result_collection->add(Result::failure($this->translator->txt('scheme_not_expired')));
                 continue;
             }

@@ -7,6 +7,7 @@ revoke_dry_run_info#:#Ein Probelauf kann durch Absenden des folgenden Formulars 
 revoke_dry_run_perform#:#Dry-Run durchführen
 revoke_dry_run_results#:#Ergebnisse
 revoke_dry_run_date#:#Simuliertes Datum
+scheme_not_expired:::Das Widerrufsschema ist noch nicht abgelaufen.
 
 tool_message#:#Sie haben noch keinen Code eingelöst, der Ihnen zusätzliche Berechtigungen auf der Plattform gibt. Wenn Sie einen solchen Code haben, können Sie ihn hier auf der linken Seite unter "Tools" einlösen.
 
