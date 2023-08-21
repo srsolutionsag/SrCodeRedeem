@@ -60,7 +60,7 @@ class ilSrCodeRedeemDispatcherGUI
         $this->container = Container::getInstance();
     }
 
-    public function executeCommand(): void
+    public function executeCommand() : void
     {
         $next_class = $this->ctrl->getNextClass();
 
@@ -70,6 +70,9 @@ class ilSrCodeRedeemDispatcherGUI
                 break;
             case strtolower(ilSrCrGeneralConfigurationGUI::class):
                 $this->safelyForward(ilSrCrGeneralConfigurationGUI::class);
+                break;
+            case strtolower(ilSrCrRevokeGUI::class):
+                $this->safelyForward(ilSrCrRevokeGUI::class);
                 break;
             case strtolower(self::class):
                 throw new LogicException(self::class . " MUST never be the executing class.");
@@ -93,7 +96,7 @@ class ilSrCodeRedeemDispatcherGUI
      *
      * @return int
      */
-    public static function getOriginType(): int
+    public static function getOriginType() : int
     {
         global $DIC;
         $call_history = $DIC->ctrl()->getCallHistory();
@@ -124,7 +127,7 @@ class ilSrCodeRedeemDispatcherGUI
      * @param string $cmd
      * @return string
      */
-    public static function getLinkTarget(string $class, string $cmd): string
+    public static function getLinkTarget(string $class, string $cmd) : string
     {
         global $DIC;
 
@@ -144,7 +147,7 @@ class ilSrCodeRedeemDispatcherGUI
      *
      * @param string $class_name
      */
-    protected function safelyForward(string $class_name): void
+    protected function safelyForward(string $class_name) : void
     {
         try {
             $this->ctrl->forwardCommand(new $class_name());
@@ -158,7 +161,7 @@ class ilSrCodeRedeemDispatcherGUI
         }
     }
 
-    private function isDebugModeEnabled(): bool
+    private function isDebugModeEnabled() : bool
     {
         return true; // TODO move to config
     }
@@ -169,7 +172,7 @@ class ilSrCodeRedeemDispatcherGUI
      * @param Throwable $exception
      * @return string
      */
-    protected function getExceptionString(Throwable $exception): string
+    protected function getExceptionString(Throwable $exception) : string
     {
         $message = "{$exception->getMessage()} : ";
         $message .= "<br /><br />";

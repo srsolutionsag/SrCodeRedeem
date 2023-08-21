@@ -2,6 +2,10 @@ tab_config_index#:#Configuration
 administrate_tokens#:#Administrate Tokens
 general_configuration#:#Configuration
 create_tokens#:#Create Tokens
+revoke_performer#:#Revoke Performer
+revoke_dry_run_info#:#A dry run can be performed by clicking on the following button. Thereby it is listed for which tokens which actions are reverted. However, the actions are not effectively reverted in this dry run, there is no change of state in the system.
+revoke_dry_run_perform#:#Perform dry run
+revoke_dry_run_results#:#Results
 
 tool_message#:#You have not yet redeemed a code that gives you additional permissions on the platform. If you have such a code, you can redeem it here on the left under "Tools".
 

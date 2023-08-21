@@ -57,43 +57,45 @@ class ilSrCodeRedeemWorkflowJob extends ilCronJob
         $this->revoke_perfomer = $container->revokePerformer();
     }
 
-    public function getTitle(): string
+    public function getTitle() : string
     {
         return "Revoke Tokens";
     }
 
-    public function getDescription(): string
+    public function getDescription() : string
     {
         return "This job will run all workflows that are configured to run via cron.";
     }
 
-    public function getId(): string
+    public function getId() : string
     {
         return self::SRMS_WORKFLOW_JOB;
     }
 
-    public function hasAutoActivation(): bool
+    public function hasAutoActivation() : bool
     {
         return true;
     }
 
-    public function hasFlexibleSchedule(): bool
+    public function hasFlexibleSchedule() : bool
     {
         return true;
     }
 
-    public function getDefaultScheduleType(): int
+    public function getDefaultScheduleType() : int
     {
         return ilCronJob::SCHEDULE_TYPE_IN_HOURS;
     }
 
-    public function getDefaultScheduleValue(): ?int
+    public function getDefaultScheduleValue() : ?int
     {
         return 6;
     }
 
-    public function run(): ilCronJobResult
+    public function run() : ilCronJobResult
     {
+        $this->revoke_perfomer->setDryRun(false); // run for real
+
         $result = new ilCronJobResult();
         $message = '';
         foreach (

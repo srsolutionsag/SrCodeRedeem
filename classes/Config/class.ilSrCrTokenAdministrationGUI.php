@@ -190,7 +190,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         ilSrCrTabManager $tabs
     ) : void {
         $template->setTitle($this->translator->txt("administrate_tokens"));
-        $tabs->addConfigurationTab(true, 'administrate_tokens');
+        $tabs->addConfigurationTab(true, ilSrCrTabManager::TAB_ADMINISTRATE_TOKENS);
     }
 
     protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command) : bool

@@ -15,6 +15,7 @@ return array(
     'ilSrCrAccessHandler' => $baseDir . '/classes/Util/class.ilSrCrAccessHandler.php',
     'ilSrCrGeneralConfigurationGUI' => $baseDir . '/classes/Config/class.ilSrCrGeneralConfigurationGUI.php',
     'ilSrCrRedeemGUI' => $baseDir . '/classes/Redeem/class.ilSrCrRedeemGUI.php',
+    'ilSrCrRevokeGUI' => $baseDir . '/classes/Revoke/class.ilSrCrRevokeGUI.php',
     'ilSrCrTabManager' => $baseDir . '/classes/Util/class.ilSrCrTabManager.php',
     'ilSrCrTokenAdministrationGUI' => $baseDir . '/classes/Config/class.ilSrCrTokenAdministrationGUI.php',
     'ilSrCrTranslator' => $baseDir . '/classes/Util/class.ilSrCrTranslator.php',

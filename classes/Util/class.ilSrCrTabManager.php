@@ -37,7 +37,8 @@ class ilSrCrTabManager
     public const TAB_CONFIG = 'tab_config_index';
     // ilSrTabManager language variables:
     protected const MSG_BACK_TO = 'msg_back_to';
-    public const WORKFLOW_PREFIX = 'workflow_';
+    public const TAB_ADMINISTRATE_TOKENS = 'administrate_tokens';
+    public const TAB_REVOKE_PERFORMER = 'revoke_performer';
     /**
      * @var Container
      */
@@ -78,7 +79,7 @@ class ilSrCrTabManager
         $this->container = $container;
     }
 
-    public function addConfigurationTab(bool $is_active = false, string $activated_feature = null): self
+    public function addConfigurationTab(bool $is_active = false, string $activated_feature = null) : self
     {
         // add plugin-configuration tab only for administrator
         if (!$this->access_handler->isAdministrator()) {
@@ -116,7 +117,7 @@ class ilSrCrTabManager
         return $this;
     }
 
-    public function addFeaturesSubTabs(string $active_feature = null): self
+    public function addFeaturesSubTabs(string $active_feature = null) : self
     {
         if (!$this->access_handler->isAdministrator()) {
             return $this;
@@ -124,10 +125,19 @@ class ilSrCrTabManager
 
         // Token management
         $this->tabs->addSubTab(
-            'administrate_tokens',
-            $this->translator->txt('administrate_tokens'),
+            self::TAB_ADMINISTRATE_TOKENS,
+            $this->translator->txt(self::TAB_ADMINISTRATE_TOKENS),
             $this->ctrl->getLinkTargetByClass(
                 ilSrCrTokenAdministrationGUI::class
+            )
+        );
+
+        // Revoke Tab
+        $this->tabs->addSubTab(
+            self::TAB_REVOKE_PERFORMER,
+            $this->translator->txt(self::TAB_REVOKE_PERFORMER),
+            $this->ctrl->getLinkTargetByClass(
+                ilSrCrRevokeGUI::class
             )
         );
 
@@ -137,7 +147,7 @@ class ilSrCrTabManager
         return $this;
     }
 
-    public function setBackTab(string $url): self
+    public function setBackTab(string $url) : self
     {
         $this->tabs->setBackTarget(
             $this->translator->txt(self::MSG_BACK_TO),
@@ -152,7 +162,7 @@ class ilSrCrTabManager
      * @param string $tab_id
      * @return self
      */
-    public function setActiveTab(string $tab_id): self
+    public function setActiveTab(string $tab_id) : self
     {
         $this->tabs->activateTab($tab_id);
         return $this;
@@ -163,7 +173,7 @@ class ilSrCrTabManager
      *
      * @return $this
      */
-    public function deactivateTabs(): self
+    public function deactivateTabs() : self
     {
         $this->setActiveTab('§');
         return $this;
@@ -174,7 +184,7 @@ class ilSrCrTabManager
      *
      * @return bool
      */
-    protected function inAdministration(): bool
+    protected function inAdministration() : bool
     {
         return (ilSrCodeRedeemDispatcherGUI::ORIGIN_TYPE_ADMINISTRATION === $this->origin);
     }
@@ -184,7 +194,7 @@ class ilSrCrTabManager
      *
      * @return bool
      */
-    protected function inRepository(): bool
+    protected function inRepository() : bool
     {
         return (ilSrCodeRedeemDispatcherGUI::ORIGIN_TYPE_REPOSITORY === $this->origin);
     }

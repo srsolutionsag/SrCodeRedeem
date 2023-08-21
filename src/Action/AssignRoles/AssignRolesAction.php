@@ -40,22 +40,44 @@ class AssignRolesAction extends BaseAction
         $this->options = new AssignRolesOptions();
     }
 
-    public function getType(): int
+    public function getType() : int
     {
         return Type::ASSIGN_ROLES;
     }
 
-    public function getOptions(): ActionOptions
+    public function getOptions() : ActionOptions
     {
         return $this->options;
     }
 
-    protected function handleData(array $data): void
+    protected function handleData(array $data) : void
     {
         //
     }
 
-    public function asFormElement(): Input
+    public function canBeSuperSeded() : bool
+    {
+        return true;
+    }
+
+    public function calculateOptionsForRevert(ActionOptions $option_of_superseding_action) : ActionOptions
+    {
+        if (!$option_of_superseding_action instanceof AssignRolesOptions) {
+            return $this->options;
+        }
+
+        // return options with only diff to $option_of_superseding_action role_ids
+        $this_role_ids = $this->options->getRoleIds();
+        $superseding_role_ids = $option_of_superseding_action->getRoleIds();
+        $role_ids = array_diff($this_role_ids, $superseding_role_ids);
+
+        $assign_roles_options = new AssignRolesOptions();
+        $assign_roles_options->importDataAsArray(['role_ids' => $role_ids]);
+
+        return $assign_roles_options;
+    }
+
+    public function asFormElement() : Input
     {
         return $this->fieldFactory()
                     ->group(

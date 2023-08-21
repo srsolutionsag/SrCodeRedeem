@@ -93,7 +93,7 @@ class TokenListing
     public function getFilter() : Filter
     {
         return $this->filter_service->standard(
-            'token_filter',
+            'token_filter22',
             $this->ctrl->getLinkTargetByClass(\ilSrCrTokenAdministrationGUI::class, 'applyFilter'),
             [
                 'token' => $this->ui_factory->input()->field()->text(

@@ -45,13 +45,13 @@ class AssignRolesHandler implements ActionHandler
         $this->rbac_admin = $container->dic()->rbac()->admin();
     }
 
-    private function checkAction(Action $action): bool
+    private function checkAction(Action $action) : bool
     {
         return $action instanceof AssignRolesAction
             && $action->getOptions() instanceof AssignRolesOptions;
     }
 
-    public function perform(Action $action, int $for_user_id, Translator $translator): Result
+    public function perform(Action $action, int $for_user_id, Translator $translator) : Result
     {
         if (!$this->checkAction($action)) {
             return Result::failure('Wrong action type');
@@ -68,8 +68,12 @@ class AssignRolesHandler implements ActionHandler
         );
     }
 
-    public function revert(Action $action, int $for_user_id, Translator $translator): Result
-    {
+    public function revert(
+        Action $action,
+        int $for_user_id,
+        Translator $translator,
+        bool $dry_run
+    ) : Result {
         if (!$this->checkAction($action)) {
             return Result::failure('Wrong action type');
         }
@@ -77,7 +81,9 @@ class AssignRolesHandler implements ActionHandler
             if (!$this->rbac_review->isAssigned($for_user_id, $role_id)) {
                 continue;
             }
-            $this->rbac_admin->deassignUser($role_id, $for_user_id);
+            if (!$dry_run) {
+                $this->rbac_admin->deassignUser($role_id, $for_user_id);
+            }
         }
         return Result::success(
             $translator->txt('action_assign_roles_success_revert') . ': ' .

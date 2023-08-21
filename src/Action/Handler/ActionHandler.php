@@ -33,7 +33,7 @@ interface ActionHandler
 {
     public function __construct(Container $container);
 
-    public function perform(Action $action, int $for_user_id, Translator $translator): Result;
+    public function perform(Action $action, int $for_user_id, Translator $translator) : Result;
 
-    public function revert(Action $action, int $for_user_id, Translator $translator): Result;
+    public function revert(Action $action, int $for_user_id, Translator $translator, bool $dry_run) : Result;
 }

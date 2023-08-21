@@ -45,6 +45,10 @@ class TokenRepository implements Repository
      * @var CoreLikeTokenStringGenerator
      */
     private $generator;
+    /**
+     * @var array
+     */
+    private $id_cache = [];
 
     public function __construct()
     {
@@ -114,6 +118,10 @@ class TokenRepository implements Repository
 
     public function get(int $token_id) : ?Token
     {
+        if (isset($this->id_cache[$token_id])) {
+            return $this->id_cache[$token_id];
+        }
+
         $result = $this->db->queryF(
             'SELECT * FROM ' . self::TABLE_NAME . ' WHERE id = %s',
             ['integer'],
@@ -123,7 +131,7 @@ class TokenRepository implements Repository
         if ($row === null) {
             return null;
         }
-        return $this->fromDbRow($row);
+        return $this->id_cache[$token_id] = $this->fromDbRow($row);
     }
 
     public function hasTokenString(string $token_string) : bool
@@ -281,5 +289,17 @@ class TokenRepository implements Repository
             ['integer'],
             [$token->getId()]
         );
+    }
+
+    public function getTokenForUser(int $user_id) : \Generator
+    {
+        $result = $this->db->queryF(
+            'SELECT token_id FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE user_id = %s',
+            ['integer'],
+            [$user_id]
+        );
+        while ($row = $this->db->fetchAssoc($result)) {
+            yield $this->get((int) $row['token_id']);
+        }
     }
 }

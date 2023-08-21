@@ -30,6 +30,7 @@ class ComposerStaticInitccdf625a1051a75ff5aa9ab612f42b37
         'ilSrCrAccessHandler' => __DIR__ . '/../..' . '/classes/Util/class.ilSrCrAccessHandler.php',
         'ilSrCrGeneralConfigurationGUI' => __DIR__ . '/../..' . '/classes/Config/class.ilSrCrGeneralConfigurationGUI.php',
         'ilSrCrRedeemGUI' => __DIR__ . '/../..' . '/classes/Redeem/class.ilSrCrRedeemGUI.php',
+        'ilSrCrRevokeGUI' => __DIR__ . '/../..' . '/classes/Revoke/class.ilSrCrRevokeGUI.php',
         'ilSrCrTabManager' => __DIR__ . '/../..' . '/classes/Util/class.ilSrCrTabManager.php',
         'ilSrCrTokenAdministrationGUI' => __DIR__ . '/../..' . '/classes/Config/class.ilSrCrTokenAdministrationGUI.php',
         'ilSrCrTranslator' => __DIR__ . '/../..' . '/classes/Util/class.ilSrCrTranslator.php',

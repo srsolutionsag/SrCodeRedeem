@@ -29,9 +29,58 @@ use srag\Plugins\SrCodeRedeem\Result\Result;
  */
 class RevokePerformer extends BasePerformer
 {
-    public function revoke(Token $token): ResultCollection
+    protected $dry_run = true;
+
+    public function __construct(bool $dry_run)
+    {
+        parent::__construct();
+        $this->dry_run = $dry_run;
+    }
+
+    /**
+     * @param \srag\Plugins\SrCodeRedeem\Token\TokenAssignment $assignment
+     * @param Token                                            $token
+     * @param \srag\Plugins\SrCodeRedeem\Action\Action         $action
+     * @return void
+     */
+    protected function handleSupersedingActions(
+        \srag\Plugins\SrCodeRedeem\Token\TokenAssignment $assignment,
+        Token $token,
+        \srag\Plugins\SrCodeRedeem\Action\Action $action
+    ) : void {
+        foreach ($this->token_repository->getTokenForUser($assignment->getUserId()) as $other_token) {
+            if ($other_token == $token) { // must be == at the moment
+                continue; // we do not need the same token again
+            }
+            $other_assignment = $this->token_repository->getAssignment($other_token);
+            if ($other_assignment === null) {
+                continue;
+            }
+            foreach ($this->action_repository->getAssignments($other_token->getId()) as $other_action) {
+                // we only want to check the same action type
+                if ($other_action->getType() !== $action->getType()) {
+                    continue;
+                }
+                $other_revoke_scheme = $this->revoke_scheme_repository->getAssignment($other_action->getId());
+                // we only want to check if the other revoke scheme is not expired yet
+                if ($this->expiry_date->hasExpired($other_revoke_scheme, $other_assignment->getRedeemedAt())) {
+                    continue;
+                }
+                $compute_option = $action->calculateOptionsForRevert($other_action->getOptions());
+                $action->getOptions()->importDataAsArray($compute_option->exportDataAsArray());
+            }
+        }
+    }
+
+    public function setDryRun(bool $dry_run) : void
+    {
+        $this->dry_run = $dry_run;
+    }
+
+    public function revoke(Token $token) : ResultCollection
     {
         $result_collection = new ResultCollection();
+
         $assignment = $this->token_repository->getAssignment($token);
         if ($assignment === null) {
             $result_collection->add(Result::failure($this->translator->txt('token_not_assigned')));
@@ -45,10 +94,17 @@ class RevokePerformer extends BasePerformer
                 $result_collection->add(Result::failure($this->translator->txt('scheme_not_expired')));
                 continue;
             }
+            // if a action can be superseeded, we ask all tokens assignments for the same user and action-type to merge/diff their options
+            if ($action->canBeSuperSeded()) {
+                $this->handleSupersedingActions($assignment, $token, $action);
+            }
+
             $handler = $this->handler_factory->getHandlerForAction($action);
-            $result = $handler->revert($action, $assignment->getUserId(), $this->translator);
+            $result = $handler->revert($action, $assignment->getUserId(), $this->translator, $this->dry_run);
             $result_collection->add($result);
-            $this->action_repository->reverted($action, $assignment->getUserId(), $result);
+            if (!$this->dry_run) {
+                $this->action_repository->reverted($action, $assignment->getUserId(), $result);
+            }
         }
 
         return $result_collection;

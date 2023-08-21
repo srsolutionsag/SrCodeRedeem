@@ -28,9 +28,13 @@ use srag\Plugins\SrCodeRedeem\Helper\IdHolder;
  */
 interface Action extends FormElement, DataHolder, IdHolder
 {
-    public function withId(int $id): Action;
+    public function withId(int $id) : Action;
 
-    public function getType(): int;
+    public function getType() : int;
 
-    public function getOptions(): ActionOptions;
+    public function getOptions() : ActionOptions;
+
+    public function canBeSuperSeded() : bool;
+
+    public function calculateOptionsForRevert(ActionOptions $option_of_superseding_action) : ActionOptions;
 }
