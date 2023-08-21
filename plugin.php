@@ -3,7 +3,7 @@
 require_once __DIR__ . "/vendor/autoload.php";
 
 $id = 'srcoderedeem';
-$version = '1.1.1';
+$version = '1.2.0';
 $ilias_min_version = '7.0';
 $ilias_max_version = '7.999';
 $responsible = 'sr.solutions';

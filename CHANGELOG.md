@@ -1,5 +1,11 @@
 # Changelog
 
+## [1.2.0]
+- [FIX] make Create Tokens Button a Primary
+- [FIX] error after false code has been redeemed
+- [FEATURE] Check for Superseding Tokens
+- [FEATURE] Dry-Run Possibilities
+
 ## [1.1.1]
 - [FIX] Deletion of Token lead to missing revoke-scheme on other tokens of same batch
 
