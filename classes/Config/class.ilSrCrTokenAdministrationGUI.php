@@ -68,7 +68,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
     protected function index() : void
     {
         $this->container->dic()->toolbar()->addComponent(
-            $this->ui_factory->button()->standard(
+            $this->ui_factory->button()->primary(
                 $this->translator->txt('create_tokens'),
                 $this->ctrl->getLinkTargetByClass(
                     self::class,
