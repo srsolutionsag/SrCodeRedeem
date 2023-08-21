@@ -3,9 +3,10 @@ administrate_tokens#:#Tokens verwalten
 general_configuration#:#Konfiguration
 create_tokens#:#Token erstellen
 revoke_performer#:#Revoke Performer
-revoke_dry_run_info#:#Mit Klick auf den nachfolgenden Button kann ein Dry-Run durchgeführt werden. Dabei wird aufgelistet, für welche Tokens welche Aktionen reverted werden. Die Aktionen werden in diesem Dry-Run aber nicht effektiv revertet, es findet keine Zustandsänderung im System statt.
+revoke_dry_run_info#:#Ein Probelauf kann durch Absenden des folgenden Formulars durchgeführt werden. Dabei wird aufgelistet, für welche Token welche Aktionen für das simulierte Datum rückgängig gemacht werden. Allerdings werden die Aktionen in diesem Trockenlauf nicht effektiv rückgängig gemacht, es findet keine Zustandsänderung im System statt.
 revoke_dry_run_perform#:#Dry-Run durchführen
 revoke_dry_run_results#:#Ergebnisse
+revoke_dry_run_date#:#Simuliertes Datum
 
 tool_message#:#Sie haben noch keinen Code eingelöst, der Ihnen zusätzliche Berechtigungen auf der Plattform gibt. Wenn Sie einen solchen Code haben, können Sie ihn hier auf der linken Seite unter "Tools" einlösen.
 

@@ -59,31 +59,34 @@ class ilSrCrRevokeGUI extends ilSrCrAbstractGUI
 
     protected function index() : void
     {
-        $this->render(
-            $this->ui_factory->messageBox()->info(
-                $this->translator->txt("revoke_dry_run_info")
-            )->withButtons(
-                [
-                    $this->ui_factory->button()->standard(
-                        $this->translator->txt("revoke_dry_run_perform"),
-                        $this->ctrl->getLinkTarget(
-                            $this,
-                            self::CMD_PERFORM_DRY_RUN
-                        )
-                    )
-                ]
-            )
+        $this->renderMultiple(
+            [
+                $this->ui_factory->messageBox()->info(
+                    $this->translator->txt("revoke_dry_run_info")
+                ),
+                $this->buildDateForm()
+            ]
         );
     }
 
     protected function performDryRun() : void
     {
+        $form = $this->buildDateForm()->withRequest($this->request);
+        $data = $form->getData();
+        if ($data === null) {
+            $this->render($form);
+            return;
+        }
+
+        $date = $data['date'] ?? new DateTimeImmutable();
+
         $this->revoke_performer->setDryRun(true);
         $items = [];
         foreach (
             $this->action_repository->getActionsToRevertNow(
                 $this->token_repository,
-                $this->revoke_scheme_repository
+                $this->revoke_scheme_repository,
+                $date
             ) as $dto
         ) {
             $result_collection = $this->revoke_performer->revoke($dto->getToken());
@@ -95,6 +98,25 @@ class ilSrCrRevokeGUI extends ilSrCrAbstractGUI
                 $this->translator->txt("revoke_dry_run_results"),
                 $this->ui_factory->listing()->descriptive($items)
             )
+        );
+    }
+
+    /**
+     * @return \ILIAS\UI\Component\Input\Container\Form\Standard
+     */
+    protected function buildDateForm() : \ILIAS\UI\Component\Input\Container\Form\Standard
+    {
+        return $this->ui_factory->input()->container()->form()->standard(
+            $this->ctrl->getFormAction($this, self::CMD_PERFORM_DRY_RUN),
+            [
+                'date' => $this->ui_factory->input()->field()
+                                           ->dateTime(
+                                               $this->translator->txt("revoke_dry_run_date")
+                                           )
+                                           ->withUseTime(true)
+                                           ->withRequired(true)
+                                           ->withValue(date(DATE_ATOM))
+            ]
         );
     }
 }
