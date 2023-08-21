@@ -1,5 +1,8 @@
 # Changelog
 
+## [1.1.1]
+- [FIX] Deletion of Token lead to missing revoke-scheme on other tokens of same batch
+
 ## [1.1.0]
 - [FIX] error during reinstall
 - [FEATURE] Pagination on Token Listing
