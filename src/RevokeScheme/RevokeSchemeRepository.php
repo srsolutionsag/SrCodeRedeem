@@ -54,6 +54,8 @@ final class RevokeSchemeRepository implements Repository
         $this->serializer = new Serializer();
     }
 
+
+
     public function blank() : RevokeScheme
     {
         return new RelativeDate(); // this is the default
@@ -96,6 +98,10 @@ final class RevokeSchemeRepository implements Repository
 
     public function assign(RevokeScheme $revoke_scheme, Action $action) : void
     {
+        if ($this->isAssigned($revoke_scheme, $action)) {
+            return;
+        }
+
         $this->db->insert(
             self::TABLE_NAME_ASSIGNMENT,
             [
@@ -103,6 +109,16 @@ final class RevokeSchemeRepository implements Repository
                 'action_id' => ['integer', $action->getId()]
             ]
         );
+    }
+
+    private function isAssigned(RevokeScheme $revoke_scheme, Action $action) : bool
+    {
+        $query = 'SELECT * FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE revoke_scheme_id = %s AND action_id = %s';
+        return $this->db->queryF(
+            $query,
+            ['integer', 'integer'],
+            [$revoke_scheme->getId(), $action->getId()]
+        )->numRows() > 0;
     }
 
     public function divestAll(Action $action) : void

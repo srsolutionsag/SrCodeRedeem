@@ -18,6 +18,8 @@
 
 use srag\Plugins\SrCodeRedeem\Config\General\GeneralConfigForm;
 use srag\Plugins\SrCodeRedeem\Import\ILIASCodes;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeType;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\Unit;
 
 class ilSrCrGeneralConfigurationGUI extends ilSrCrAbstractGUI
 {
@@ -41,7 +43,7 @@ class ilSrCrGeneralConfigurationGUI extends ilSrCrAbstractGUI
         $this->ilias_codes_migration = new ILIASCodes();
     }
 
-    protected function index(): void
+    protected function index() : void
     {
         if ($this->ilias_codes_migration->has()) {
             $this->render(
@@ -69,9 +71,15 @@ class ilSrCrGeneralConfigurationGUI extends ilSrCrAbstractGUI
         }
     }
 
-    protected function migrate(): void
+    protected function migrate() : void
     {
-        $this->ilias_codes_migration->migrate();
+        // currently we do not have a form to create a default revoke scheme, therefore we pass one here
+        $revoke_scheme = $this->container->revokeSchemeFactory()->createBySchemeType(
+            SchemeType::RELATIVE_DATE,
+            ["amount" => 84, "unit" => Unit::MONTHS]
+        );
+
+        $this->ilias_codes_migration->migrate($revoke_scheme);
         ilUtil::sendSuccess($this->translator->txt("ilias_codes_migration_success"), true);
         $this->ctrl->redirect($this, self::CMD_INDEX);
     }
@@ -79,13 +87,13 @@ class ilSrCrGeneralConfigurationGUI extends ilSrCrAbstractGUI
     protected function setupGlobalTemplate(
         ilGlobalTemplateInterface $template,
         ilSrCrTabManager $tabs
-    ): void {
+    ) : void {
         $template->setTitle($this->translator->txt("general_configuration"));
 
         $tabs->addConfigurationTab(true);
     }
 
-    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command): bool
+    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command) : bool
     {
         return $access_handler->isAdministrator();
     }

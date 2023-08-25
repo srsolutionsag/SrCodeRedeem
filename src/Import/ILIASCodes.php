@@ -24,6 +24,7 @@ use srag\Plugins\SrCodeRedeem\Action\Type;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeType;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\Unit;
 use srag\Plugins\SrCodeRedeem\Batch\Batch;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -69,6 +70,8 @@ class ILIASCodes
      */
     private $delete_core_codes = true;
 
+    private $created_actions = [];
+
     public function __construct()
     {
         $this->container = Container::getInstance();
@@ -95,12 +98,15 @@ class ILIASCodes
         return $this->count() > 0;
     }
 
-    public function migrate() : void
+    public function migrate(?RevokeScheme $override_revoke_scheme = null) : void
     {
         $res = $this->db->query('SELECT * FROM reg_registration_codes WHERE used = 0');
 
+        if ($override_revoke_scheme !== null) {
+            $override_revoke_scheme = $this->revoke_scheme_repository->store($override_revoke_scheme);
+        }
+
         $reference = 'ILIAS-Import ' . date('Y-m-d H:i:s');
-        $tokens = [];
 
         // find next batch of tokens
         $next_batch = $this->batch_repository->createNext(
@@ -123,45 +129,57 @@ class ILIASCodes
             // add local roles if possible
             $local_roles = array_map('intval', explode(';', $row['role_local'] ?? ''));
             $all_roles = array_merge([$role], $local_roles);
-            $action = $this->action_factory->createByActionType(
-                Type::ASSIGN_ROLES,
-                ['role_ids' => $all_roles]
-            );
-            $action = $this->action_repository->store($action);
-
-            switch ($row['alimit'] ?? '') {
-                case 'relative':
-                    $limit = unserialize($row['alimitdt'], ['allowed_classes' => false]);
-                    $months = (int) ($limit['m'] ?? 0);
-                    $days = (int) ($limit['d'] ?? 0);
-                    $years = (int) ($limit['y'] ?? 0);
-
-                    if ($days > 0 || $years > 0) {
-                        continue 2; // cannot handle other cases at the moment
-                    }
-
-                    $revoke_scheme = $this->container->revokeSchemeFactory()->createBySchemeType(
-                        SchemeType::RELATIVE_DATE,
-                        ["amount" => $months, "unit" => Unit::MONTHS]
-                    );
-                    break;
-                case 'absolute':
-                    $revoke_scheme = $this->container->revokeSchemeFactory()->createBySchemeType(
-                        SchemeType::ABSOLUTE_DATE,
-                        ['absolute_date' => $row['alimitdt'] ?? '']
-                    );
-                    break;
-                case 'unlimited':
-                case '':
-                    $revoke_scheme = $this->container->revokeSchemeFactory()->createBySchemeType(
-                        SchemeType::UNLIMITED,
-                        ['checked' => true]
-                    );
-                    break;
-                default:
-                    continue 2; // cannot handle other cases at the moment
+            sort($all_roles);
+            $imploded_roles = implode(',', $all_roles);
+            // reduce duplicated actions
+            if (isset($this->created_actions[$imploded_roles])) {
+                $action = $this->created_actions[$imploded_roles];
+            } else {
+                $action = $this->action_factory->createByActionType(
+                    Type::ASSIGN_ROLES,
+                    ['role_ids' => $all_roles]
+                );
+                $action = $this->created_actions[$imploded_roles] = $this->action_repository->store($action);
             }
-            $revoke_scheme = $this->revoke_scheme_repository->store($revoke_scheme);
+
+            if ($override_revoke_scheme !== null) {
+                $revoke_scheme = $override_revoke_scheme;
+            } else {
+                switch ($row['alimit'] ?? '') {
+                    case 'relative':
+                        $limit = unserialize($row['alimitdt'], ['allowed_classes' => false]);
+                        $months = (int) ($limit['m'] ?? 0);
+                        $days = (int) ($limit['d'] ?? 0);
+                        $years = (int) ($limit['y'] ?? 0);
+
+                        if ($days > 0 || $years > 0) {
+                            continue 2; // cannot handle other cases at the moment
+                        }
+
+                        $revoke_scheme = $this->container->revokeSchemeFactory()->createBySchemeType(
+                            SchemeType::RELATIVE_DATE,
+                            ["amount" => $months, "unit" => Unit::MONTHS]
+                        );
+                        break;
+                    case 'absolute':
+                        $revoke_scheme = $this->container->revokeSchemeFactory()->createBySchemeType(
+                            SchemeType::ABSOLUTE_DATE,
+                            ['absolute_date' => $row['alimitdt'] ?? '']
+                        );
+                        break;
+                    case 'unlimited':
+                    case '':
+                        $revoke_scheme = $this->container->revokeSchemeFactory()->createBySchemeType(
+                            SchemeType::UNLIMITED,
+                            ['checked' => true]
+                        );
+                        break;
+                    default:
+                        continue 2; // cannot handle other cases at the moment
+                }
+                $revoke_scheme = $this->revoke_scheme_repository->store($revoke_scheme);
+            }
+
             $this->action_repository->assign($token, $action);
             $this->revoke_scheme_repository->assign($revoke_scheme, $action);
 
