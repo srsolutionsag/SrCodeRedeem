@@ -93,7 +93,7 @@ class TokenListing
     public function getFilter() : Filter
     {
         return $this->filter_service->standard(
-            'token_filter22',
+            'token_filter',
             $this->ctrl->getLinkTargetByClass(\ilSrCrTokenAdministrationGUI::class, 'applyFilter'),
             [
                 'token' => $this->ui_factory->input()->field()->text(
@@ -160,7 +160,7 @@ class TokenListing
     public function getComponents() : array
     {
         $filter = $this->getFilter();
-        $filter_data = $this->getFilterData($filter);
+        $filter_data = $this->getFilterData($filter) ?? [];
         $view = new TokenListingViewControl($filter_data, $this->determinePage(), 20);
 
         return [
