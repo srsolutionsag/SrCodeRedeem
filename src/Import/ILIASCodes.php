@@ -118,11 +118,14 @@ class ILIASCodes
             );
             $this->batch_repository->assign($token, $next_batch);
 
-            // Action
+            // global role
             $role = (int) ($row['role'] ?? 0);
+            // add local roles if possible
+            $local_roles = array_map('intval', explode(';', $row['role_local'] ?? ''));
+            $all_roles = array_merge([$role], $local_roles);
             $action = $this->action_factory->createByActionType(
                 Type::ASSIGN_ROLES,
-                ['role_ids' => [$role]]
+                ['role_ids' => $all_roles]
             );
             $action = $this->action_repository->store($action);
 
