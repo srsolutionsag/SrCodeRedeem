@@ -44,13 +44,15 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
      */
     private $unit = Unit::DAYS;
 
-    public function importData(array $data): void
+
+
+    public function importData(array $data) : void
     {
         $this->amount = $data[self::AMOUNT] ?? 0;
         $this->unit = $data[self::UNIT] ?? Unit::DAYS;
     }
 
-    public function exportData(): array
+    public function exportData() : array
     {
         return [
             self::AMOUNT => $this->amount,
@@ -58,17 +60,17 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
         ];
     }
 
-    public function getAmount(): int
+    public function getAmount() : int
     {
         return $this->amount;
     }
 
-    public function getUnit(): int
+    public function getUnit() : int
     {
         return $this->unit;
     }
 
-    public function asFormElement(): Input
+    public function asFormElement() : Input
     {
         return $this->fieldFactory()
                     ->group(
@@ -111,9 +113,14 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
                     );
     }
 
-    public function getIntervalAsString(): string
+    public function getIntervalAsString() : string
     {
         // create a string for DateTime to add the specified amount of time
-        return "+" . $this->amount . " " . Unit::mapUnitForDateTime($this->unit);
+        return "+" . $this->getRelativeDateAsString();
+    }
+
+    public function getRelativeDateAsString() : string
+    {
+        return $this->amount . " " . Unit::mapUnitForDateTime($this->unit);
     }
 }

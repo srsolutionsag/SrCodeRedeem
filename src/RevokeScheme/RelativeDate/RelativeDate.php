@@ -44,27 +44,27 @@ class RelativeDate extends BaseRevokeScheme implements RevokeScheme
         $this->options = new Options();
     }
 
-    public function getType(): int
+    public function getType() : int
     {
         return SchemeType::RELATIVE_DATE;
     }
 
-    public function getOptions(): SchemeOptions
+    public function getOptions() : SchemeOptions
     {
         return $this->options;
     }
 
-    protected function updateOptionByArray(array $data): void
+    protected function updateOptionByArray(array $data) : void
     {
         $this->options->importData($data);
     }
 
-    public function computeExpiryDate(\DateTimeImmutable $from_date): \DateTimeImmutable
+    public function computeExpiryDate(\DateTimeImmutable $from_date) : \DateTimeImmutable
     {
         return $from_date->add(\DateInterval::createFromDateString($this->options->getIntervalAsString()));
     }
 
-    public function asFormElement(): Input
+    public function asFormElement() : Input
     {
         return $this->fieldFactory()
                     ->group(
@@ -87,8 +87,8 @@ class RelativeDate extends BaseRevokeScheme implements RevokeScheme
                     );
     }
 
-    public function getExpiryDeclaration(Translator $translator): string
+    public function getExpiryDeclaration(Translator $translator) : string
     {
-        return $this->options->getIntervalAsString();
+        return $this->options->getRelativeDateAsString() . ' ' . $translator->txt('revoke_scheme_relative_date_after_redeem');
     }
 }
