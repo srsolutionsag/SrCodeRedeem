@@ -127,6 +127,8 @@ class TokenListing
                                 ->pagination()
                                 ->withCurrentPage($view->getPage())
                                 ->withPageSize($view->getLimit())
+                                ->withMaxPaginationButtons(24)
+                                ->withDropdownAt(25)
                                 ->withTotalEntries(
                                     $this->repositories->presentation()->getTotal($view->getFilterData())
                                 )
