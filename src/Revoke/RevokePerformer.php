@@ -37,17 +37,11 @@ class RevokePerformer extends BasePerformer
         $this->dry_run = $dry_run;
     }
 
-    /**
-     * @param \srag\Plugins\SrCodeRedeem\Token\TokenAssignment $assignment
-     * @param Token                                            $token
-     * @param \srag\Plugins\SrCodeRedeem\Action\Action         $action
-     * @return void
-     */
     protected function handleSupersedingActions(
         \srag\Plugins\SrCodeRedeem\Token\TokenAssignment $assignment,
         Token $token,
         \srag\Plugins\SrCodeRedeem\Action\Action $action
-    ) : void {
+    ) : \srag\Plugins\SrCodeRedeem\Action\Action {
         foreach ($this->token_repository->getTokenForUser($assignment->getUserId()) as $other_token) {
             if ($other_token == $token) { // must be == at the moment
                 continue; // we do not need the same token again
@@ -70,6 +64,7 @@ class RevokePerformer extends BasePerformer
                 $action->getOptions()->importDataAsArray($compute_option->exportDataAsArray());
             }
         }
+        return $action;
     }
 
     public function setDryRun(bool $dry_run) : void
@@ -96,7 +91,7 @@ class RevokePerformer extends BasePerformer
             }
             // if a action can be superseeded, we ask all tokens assignments for the same user and action-type to merge/diff their options
             if ($action->canBeSuperSeded()) {
-                $this->handleSupersedingActions($assignment, $token, $action);
+                $action = $this->handleSupersedingActions($assignment, $token, $action);
             }
 
             $handler = $this->handler_factory->getHandlerForAction($action);

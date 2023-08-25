@@ -291,6 +291,9 @@ class TokenRepository implements Repository
         );
     }
 
+    /**
+     * @return \Generator|Token[]
+     */
     public function getTokenForUser(int $user_id) : \Generator
     {
         $result = $this->db->queryF(
