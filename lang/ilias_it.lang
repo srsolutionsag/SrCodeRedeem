@@ -1,0 +1,78 @@
+tab_config_index#:#Configurazione
+administrate_tokens#:#Gestione dei token
+general_configuration#:#Configurazione
+create_tokens#:#Creare tokens
+revoke_performer#:#Revoca esecutore
+revoke_dry_run_info#:#È possibile eseguire una prova di esecuzione inviando il seguente modulo. Questo elenca le azioni revocate per quali token per la data simulata. Tuttavia, le azioni in questo dry run non sono effettivamente annullate, non c'è alcun cambiamento di stato nel sistema.
+revoke_dry_run_perform#:#Eseguire il Dry-Run
+revoke_dry_run_results#:#Risultati
+revoke_dry_run_date#:#Data simulata
+scheme_not_expired#:#Lo schema di revoca non è ancora scaduto.
+revoke_scheme_relative_date_after_redeem#:#dopo il riscatto
+
+tool_message#:#Non avete ancora riscattato un codice che vi dà ulteriori permessi sulla piattaforma. Se si dispone di un codice di questo tipo, è possibile riscattarlo qui, sul lato sinistro, alla voce "Strumenti".
+
+numero_di_tokens#:#Numero di tokens
+number_of_tokens_byline#:#Numero di gettoni da creare.
+reference#:#riferimento
+reference_byline#:#Salva un testo di riferimento per identificare successivamente il processo di creazione di un token.
+
+action#:#Azioni
+actions#:#Azioni
+action_byline#:#L'azione che viene eseguita quando si riscattano i gettoni.
+action_1#:#Assegnare ruoli
+role_selection#:#selezione dei ruoli
+role_selection_byline#:#Seleziona i ruoli da assegnare all'utente quando il token viene riscattato.
+
+revoke_scheme#:#revoke scheme
+scheme#:#Tipo di schema
+scheme_byline#:#Seleziona lo schema di revoca desiderato per il token.
+revoke_scheme_1#:#Unlimited
+revoke_scheme_1_byline#:#Le azioni eseguite non hanno scadenza e non possono essere revocate.
+revoke_scheme_2#:#data relativa
+revoke_scheme_2_byline#:#Le azioni eseguite vengono revocate dopo il numero di giorni/settimane/mesi/anni configurato, ovvero le persone vengono rimosse dai ruoli configurati.
+revoke_scheme_4#:#Data fissa
+revoke_scheme_4_byline#:#Le azioni eseguite vengono revocate dopo la data specificata, ad esempio le persone vengono rimosse dai ruoli configurati.
+valid_for#:#Valido per
+valid_for_byline#:#Il numero di (unità) per cui il token è valido.
+valid_for_unit#:#Unit
+valid_for_unit_byline#:#L'unità del numero di (X) per cui il token è valido.
+valid_for_unit_1#:#giorno(i)
+valid_for_unit_2#:#settimana(e)
+valid_for_unit_3#:#mese(i)
+valid_for_unit_4#:#anno(i)
+valid_to#:#Valido fino a quando
+valid_to_byline#:#La data fino alla quale il token è valido.
+check_unlimited#:#Conferma la validità illimitata (le azioni non possono mai essere revocate).
+check_unlimited_byline#:#Seleziona questa casella per confermare che il token è valido fino al suo riscatto.
+unlimited#:#Illimitato
+
+tokens#:#Tokens
+token#:#Tokens
+token_created_on#:#Created on
+amount_of_actions#:#Numero di azioni
+token_delete#:#Elimina token
+edit_actions#:#Modifica azioni
+edit_revoke_scheme#:#Modifica schema di revoca
+token_redeemed#:#Redeemed
+yes#:#Sì
+no#:#No
+token_redeemed_on#:#Redeemed on
+not_yet_redeemed#:#Non ancora riscattato
+download_filtered#:#Lista filtrata da scaricare
+token_deleted#:#Token cancellato
+
+redeem_code#:#Codice di riscatto
+code_field#:#codice
+code_field_byline#:#Inserisci il codice che hai ricevuto per riscattare funzionalità aggiuntive sulla piattaforma.
+code_invalid#:#Il codice inserito non è valido.
+msg_back_to#:#Indietro
+
+action_assign_roles_success#:#I ruoli seguenti sono stati assegnati con successo.
+action_assign_roles_success_revert#:#I seguenti ruoli sono stati rimossi con successo.
+until#:#fino a quando
+
+ilias_codes_migration#:#Ci sono attualmente %s codici dall'amministrazione ILIAS che possono essere importati nel plugin. I codici dell'amministrazione ILIAS saranno eliminati durante il processo. Si desidera avviare la migrazione?
+ilias_codes_migration_start#:#Avvia la migrazione
+ilias_codes_migration_success#:#La migrazione è stata completata con successo.
+ilias_codes_migration_not_need#:#Non ci sono attualmente codici nell'amministrazione ILIAS che possono essere importati nel plugin.
