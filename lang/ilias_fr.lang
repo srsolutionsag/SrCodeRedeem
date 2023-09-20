@@ -1,0 +1,78 @@
+tab_config_index#:#configuration
+administrate_tokens#:#gérer les jetons
+general_configuration#:#configuration
+create_tokens#:#créer un jeton
+revoke_performer#:#Revoke Performer
+revoke_dry_run_info#:#Un essai peut être effectué en envoyant le formulaire suivant. Il s'agit de lister pour quels tokens quelles actions seront annulées pour la date simulée. Toutefois, les actions ne sont pas effectivement annulées dans cette exécution à sec, aucun changement d'état n'a lieu dans le système.
+revoke_dry_run_perform#:#Exécuter un run sec
+revoke_dry_run_results#:#résultats
+revoke_dry_run_date#:#date simulée
+scheme_not_expired#:#Le schéma de révocation n'a pas encore expiré.
+revoke_scheme_relative_date_after_redeem#:#après la rédemption
+
+tool_message#:#Vous n'avez pas encore échangé de code qui vous donne des droits supplémentaires sur la plate-forme. Si vous avez un tel code, vous pouvez l'échanger ici à gauche sous "Tools".
+
+number_of_tokens#:#nombre de tokens
+number_of_tokens_byline#:#le nombre de tokens à créer.
+reference#:#Référence
+reference_byline#:#Enregistrement d'un texte de référence pour l'identification ultérieure d'un processus de création de token
+
+action#:#action
+actions#:#actions
+action_byline#:#L'action qui sera effectuée lors de l'échange des jetons.
+action_1#:#Affecter des rôles
+role_selection#:#choix du rôle
+role_selection_byline#:#Sélectionner les rôles à attribuer à l'utilisateur lorsque le token est racheté.
+
+revoke_scheme#:#schéma de révocation
+scheme#:#Type de schéma
+scheme_byline#:#Sélectionner le schéma de révocation souhaité pour le jeton.
+revoke_scheme_1#:#Il n'y a pas de limite.
+revoke_scheme_1_byline#:#Les actions effectuées n'expirent pas et ne peuvent pas être révoquées.
+revoke_scheme_2#:#Date relative
+revoke_scheme_2_byline#:#Les actions effectuées sont révoquées après le nombre configuré de jours/semaines/mois/années, c'est-à-dire que les personnes sont retirées des rôles configurés.
+revoke_scheme_4#:#Date fixe
+revoke_scheme_4_byline#:#Les actions effectuées sont annulées après la date indiquée, par ex. les personnes sont retirées des rôles configurés.
+valid_for#:#Valable pour
+valid_for_byline#:#le nombre de (unités) pour lesquelles le jeton est valide.
+valid_for_unit#:#Unité
+valid_for_unit_byline#:#L'unité du nombre de (X) pour lequel le jeton est valide.
+valid_for_unit_1#:#jour(s).
+valid_for_unit_2#:#semaine(s)
+valid_for_unit_3#:#mois(s)
+valid_for_unit_4#:#année(s)
+valid_to#:#Valable jusqu'au
+valid_to_byline#:#La date jusqu'à laquelle le jeton est valide.
+check_unlimited#:#Confirme la validité illimitée (les actions ne peuvent jamais être révoquées).
+check_unlimited_byline#:#Cocher cette case pour confirmer que le token est valable jusqu'à son remboursement.
+unlimited#:#Sans limite
+
+tokens#:#Tokens
+token#:#Token
+token_created_on#:#créé le
+amount_of_actions#:#nombre d'actions
+token_delete#:#suppression d'un jeton
+edit_actions#:#modifier les actions
+edit_revoke_scheme#:#éditer le schéma de révocation
+token_redeemed#:#Révoqué
+yes#:#oui
+no#:#non
+token_redeemed_on#:#Racheté le
+not_yet_redeemed#:#Pas encore encaissé
+download_filtered#:#Télécharger la liste filtrée
+token_deleted#:#Token supprimé
+
+redeem_code#:#Récupérer le code
+code_field#:#code
+code_field_byline#:#Entrez le code que vous avez reçu pour racheter des fonctionnalités supplémentaires sur la plate-forme.
+code_invalid#:#Le code que vous avez saisi n'est pas valide.
+msg_back_to#:#Retour en arrière
+
+action_assign_roles_success#:#Les rôles suivants ont été attribués avec succès
+action_assign_roles_success_revert#:#Les rôles suivants ont été supprimés avec succès
+until#:#Jusqu'à ce que
+
+ilias_codes_migration#:#Actuellement, il y a %s codes de l'administration ILIAS qui peuvent être importés dans le plugin. Les codes dans l'administration ILIAS sont alors supprimés. Souhaitez-vous lancer la migration ?
+ilias_codes_migration_start#:#Démarrer la migration
+ilias_codes_migration_success#:#la migration a été effectuée avec succès.
+ilias_codes_migration_not_needed#:#Pour le moment, il n'y a pas de codes dans l'administration ILIAS qui peuvent être importés dans le plugin.
