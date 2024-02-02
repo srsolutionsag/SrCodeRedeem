@@ -49,7 +49,7 @@ class ilSrCodeRedeemPlugin extends ilCronHookPlugin
         $this->init(); // we must double init the plugin to have provider_collection available
     }
 
-    protected function init()
+    protected function init():void
     {
         if ($this->provider_collection === null) {
             return;
@@ -103,7 +103,7 @@ class ilSrCodeRedeemPlugin extends ilCronHookPlugin
     }
 
 
-    protected function afterUninstall()
+    protected function afterUninstall():void
     {
         // remove database tables
         $container = Container::getInstance();
