@@ -1,18 +1,10 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
- *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
+ * https://sr.solutions
  *
  *********************************************************************/
 
@@ -20,6 +12,7 @@ declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Helper;
 
+use ILIAS\Refinery\Factory;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Translator;
 use Psr\Http\Message\ServerRequestInterface;
@@ -34,7 +27,7 @@ class FormDependencies
      */
     protected $request;
     /**
-     * @var \ILIAS\Refinery\Factory
+     * @var Factory
      */
     protected $refinery;
     /**
@@ -64,7 +57,7 @@ class FormDependencies
         $this->request = $this->container->dic()->http()->request();
     }
 
-    public function refinery(): \ILIAS\Refinery\Factory
+    public function refinery(): Factory
     {
         return $this->refinery;
     }

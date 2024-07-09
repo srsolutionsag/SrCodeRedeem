@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -33,18 +26,9 @@ final class RevokeSchemeRepository implements Repository
 {
     public const TABLE_NAME = 'srcr_revoke';
     public const TABLE_NAME_ASSIGNMENT = 'srcr_revoke_assignment';
-    /**
-     * @var \ilDBInterface
-     */
-    private $db;
-    /**
-     * @var RevokeSchemeFactory
-     */
-    private $revoke_scheme_factory;
-    /**
-     * @var Serializer
-     */
-    private $serializer;
+    private \ilDBInterface $db;
+    private RevokeSchemeFactory $revoke_scheme_factory;
+    private Serializer $serializer;
 
     public function __construct()
     {
@@ -56,12 +40,12 @@ final class RevokeSchemeRepository implements Repository
 
 
 
-    public function blank() : RevokeScheme
+    public function blank(): RevokeScheme
     {
         return new RelativeDate(); // this is the default
     }
 
-    public function store(RevokeScheme $scheme) : RevokeScheme
+    public function store(RevokeScheme $scheme): RevokeScheme
     {
         if ($scheme->getId() === null) {
             return $this->insert($scheme);
@@ -69,7 +53,7 @@ final class RevokeSchemeRepository implements Repository
         return $this->update($scheme);
     }
 
-    private function insert(RevokeScheme $scheme) : RevokeScheme
+    private function insert(RevokeScheme $scheme): RevokeScheme
     {
         $next_id = (int) $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
@@ -83,7 +67,7 @@ final class RevokeSchemeRepository implements Repository
         return $scheme->withId($next_id);
     }
 
-    private function update(RevokeScheme $scheme) : RevokeScheme
+    private function update(RevokeScheme $scheme): RevokeScheme
     {
         $this->db->update(
             self::TABLE_NAME,
@@ -96,7 +80,7 @@ final class RevokeSchemeRepository implements Repository
         return $scheme;
     }
 
-    public function assign(RevokeScheme $revoke_scheme, Action $action) : void
+    public function assign(RevokeScheme $revoke_scheme, Action $action): void
     {
         if ($this->isAssigned($revoke_scheme, $action)) {
             return;
@@ -111,7 +95,7 @@ final class RevokeSchemeRepository implements Repository
         );
     }
 
-    private function isAssigned(RevokeScheme $revoke_scheme, Action $action) : bool
+    private function isAssigned(RevokeScheme $revoke_scheme, Action $action): bool
     {
         $query = 'SELECT * FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE revoke_scheme_id = %s AND action_id = %s';
         return $this->db->queryF(
@@ -121,14 +105,14 @@ final class RevokeSchemeRepository implements Repository
         )->numRows() > 0;
     }
 
-    public function divestAll(Action $action) : void
+    public function divestAll(Action $action): void
     {
         foreach ($this->getAssignments($action->getId()) as $revoke_scheme) {
             $this->divest($revoke_scheme, $action);
         }
     }
 
-    public function divest(RevokeScheme $revoke_scheme, Action $action) : void
+    public function divest(RevokeScheme $revoke_scheme, Action $action): void
     {
         $this->db->manipulateF(
             'DELETE FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE revoke_scheme_id = %s AND action_id = %s',
@@ -137,7 +121,7 @@ final class RevokeSchemeRepository implements Repository
         );
     }
 
-    private function getAssignments(int $action_id) : array
+    private function getAssignments(int $action_id): array
     {
         $query = 'SELECT * FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE action_id = %s';
         $result = $this->db->queryF(
@@ -152,12 +136,12 @@ final class RevokeSchemeRepository implements Repository
         return $assignments;
     }
 
-    public function getAssignment(int $action_id) : RevokeScheme
+    public function getAssignment(int $action_id): RevokeScheme
     {
         return $this->getAssignments($action_id)[0] ?? new Infinite();
     }
 
-    private function get(int $scheme_id) : ?RevokeScheme
+    private function get(int $scheme_id): ?RevokeScheme
     {
         $query = 'SELECT * FROM ' . self::TABLE_NAME . ' WHERE id = %s';
         $result = $this->db->queryF(
@@ -172,7 +156,7 @@ final class RevokeSchemeRepository implements Repository
         return $this->fromDbRow($row);
     }
 
-    private function fromDbRow(array $row) : RevokeScheme
+    private function fromDbRow(array $row): RevokeScheme
     {
         return $this->revoke_scheme_factory->createBySchemeType(
             (int) $row['scheme_type'],

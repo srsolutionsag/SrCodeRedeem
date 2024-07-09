@@ -1,21 +1,17 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
- *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
+ * https://sr.solutions
  *
  *********************************************************************/
 
+use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
+use srag\Plugins\SrCodeRedeem\Revoke\RevokePerformer;
+use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
 use srag\Plugins\SrCodeRedeem\Container;
 
 /**
@@ -31,22 +27,10 @@ use srag\Plugins\SrCodeRedeem\Container;
 class ilSrCodeRedeemWorkflowJob extends ilCronJob
 {
     public const SRMS_WORKFLOW_JOB = "srcr_check";
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Action\ActionRepository
-     */
-    private $action_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Revoke\RevokePerformer
-     */
-    private $revoke_perfomer;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Token\TokenRepository
-     */
-    private $token_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository
-     */
-    private $revoke_scheme_repository;
+    private ActionRepository $action_repository;
+    private RevokePerformer $revoke_perfomer;
+    private TokenRepository $token_repository;
+    private RevokeSchemeRepository $revoke_scheme_repository;
 
     public function __construct(ilSrCodeRedeemPlugin $plugin)
     {
@@ -57,42 +41,42 @@ class ilSrCodeRedeemWorkflowJob extends ilCronJob
         $this->revoke_perfomer = $container->revokePerformer();
     }
 
-    public function getTitle() : string
+    public function getTitle(): string
     {
         return "Revoke Tokens";
     }
 
-    public function getDescription() : string
+    public function getDescription(): string
     {
         return "This job will run all workflows that are configured to run via cron.";
     }
 
-    public function getId() : string
+    public function getId(): string
     {
         return self::SRMS_WORKFLOW_JOB;
     }
 
-    public function hasAutoActivation() : bool
+    public function hasAutoActivation(): bool
     {
         return true;
     }
 
-    public function hasFlexibleSchedule() : bool
+    public function hasFlexibleSchedule(): bool
     {
         return true;
     }
 
-    public function getDefaultScheduleType() : int
+    public function getDefaultScheduleType(): int
     {
         return ilCronJob::SCHEDULE_TYPE_IN_HOURS;
     }
 
-    public function getDefaultScheduleValue() : ?int
+    public function getDefaultScheduleValue(): ?int
     {
         return 6;
     }
 
-    public function run() : ilCronJobResult
+    public function run(): ilCronJobResult
     {
         $this->revoke_perfomer->setDryRun(false); // run for real
 

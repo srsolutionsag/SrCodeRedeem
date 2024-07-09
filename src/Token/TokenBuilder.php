@@ -1,24 +1,20 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Token;
 
+use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
+use srag\Plugins\SrCodeRedeem\Batch\BatchRepository;
 use srag\Plugins\SrCodeRedeem\Action\Action;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
 use srag\Plugins\SrCodeRedeem\Container;
@@ -29,23 +25,10 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 class TokenBuilder
 {
-
-    /**
-     * @var TokenRepository
-     */
-    private $token_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Action\ActionRepository
-     */
-    private $action_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository
-     */
-    private $revoke_scheme_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Batch\BatchRepository
-     */
-    private $batch_repository;
+    private TokenRepository $token_repository;
+    private ActionRepository $action_repository;
+    private RevokeSchemeRepository $revoke_scheme_repository;
+    private BatchRepository $batch_repository;
 
     public function __construct()
     {

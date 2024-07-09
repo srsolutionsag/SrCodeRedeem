@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -29,38 +22,34 @@ use ILIAS\UI\Component\Input\Field\Input;
  */
 class AssignRolesAction extends BaseAction
 {
-
-    /**
-     * @var AssignRolesOptions
-     */
-    private $options;
+    private AssignRolesOptions $options;
 
     public function __construct()
     {
         $this->options = new AssignRolesOptions();
     }
 
-    public function getType() : int
+    public function getType(): int
     {
         return Type::ASSIGN_ROLES;
     }
 
-    public function getOptions() : ActionOptions
+    public function getOptions(): ActionOptions
     {
         return $this->options;
     }
 
-    protected function handleData(array $data) : void
+    protected function handleData(array $data): void
     {
         //
     }
 
-    public function canBeSuperSeded() : bool
+    public function canBeSuperSeded(): bool
     {
         return true;
     }
 
-    public function calculateOptionsForRevert(ActionOptions $option_of_superseding_action) : ActionOptions
+    public function calculateOptionsForRevert(ActionOptions $option_of_superseding_action): ActionOptions
     {
         if (!$option_of_superseding_action instanceof AssignRolesOptions) {
             return $this->options;
@@ -77,7 +66,7 @@ class AssignRolesAction extends BaseAction
         return $assign_roles_options;
     }
 
-    public function asFormElement() : Input
+    public function asFormElement(): Input
     {
         return $this->fieldFactory()
                     ->group(
@@ -85,9 +74,7 @@ class AssignRolesAction extends BaseAction
                         $this->translator()->txt('action_' . $this->getType())
                     )
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($v) {
-                            return $this;
-                        })
+                        $this->createCustomTrafo(fn ($v): self => $this)
                     );
     }
 }

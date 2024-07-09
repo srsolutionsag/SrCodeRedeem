@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -28,11 +21,7 @@ use srag\Plugins\SrCodeRedeem\Batch\BatchRepository;
  */
 class Repository
 {
-
-    /**
-     * @var \ilDBInterface
-     */
-    private $db;
+    private \ilDBInterface $db;
 
     public function __construct()
     {
@@ -49,7 +38,7 @@ class Repository
         ?string $order_field = null,
         ?int $page = null,
         ?int $limit = null
-    ) : \ilDBStatement {
+    ): \ilDBStatement {
         $field_list = [
             TokenRepository::TABLE_NAME . '.id' => 'token_id',
             TokenRepository::TABLE_NAME . '.token' => 'token',
@@ -58,9 +47,7 @@ class Repository
             TokenRepository::TABLE_NAME_ASSIGNMENT . '.redeemed' => 'redeemed_at',
             BatchRepository::TABLE_NAME . '.id' => 'batch_id',
         ];
-        $field_list = array_map(function ($field, $alias) {
-            return $field . ' AS ' . $alias;
-        }, array_keys($field_list), array_values($field_list));
+        $field_list = array_map(fn (string $field, string $alias): string => $field . ' AS ' . $alias, array_keys($field_list), array_values($field_list));
 
         $query = 'SELECT ' . implode(', ', $field_list) . ' FROM ' . TokenRepository::TABLE_NAME . ' ';
         $query .= 'LEFT JOIN ' . TokenRepository::TABLE_NAME_ASSIGNMENT
@@ -93,16 +80,12 @@ class Repository
         }
         // redeemed
         if (isset($filter_fields['redeemed']) && $filter_fields['redeemed'] !== '') {
-            if ($filter_fields['redeemed'] === 'yes') {
-                $filter_queries[] = 'redeemed IS NOT NULL ';
-            } else {
-                $filter_queries[] = 'redeemed IS NULL ';
-            }
+            $filter_queries[] = $filter_fields['redeemed'] === 'yes' ? 'redeemed IS NOT NULL ' : 'redeemed IS NULL ';
         }
 
         // finish query
         $query .= " WHERE ";
-        if (count($filter_queries) > 0) {
+        if ($filter_queries !== []) {
             $query .= implode(' AND ', $filter_queries);
         } else {
             $query .= '1';
@@ -118,13 +101,11 @@ class Repository
             $start = ($page) * $limit;
             $query .= ' LIMIT ' . $start . ', ' . $limit . ' ';
         }
-
-        $res = $this->db->queryF(
+        return $this->db->queryF(
             $query,
             $filter_types,
             $filter_values
         );
-        return $res;
     }
 
     /**
@@ -135,7 +116,7 @@ class Repository
         string $order_field,
         ?int $page = null,
         ?int $limit = null
-    ) : array {
+    ): array {
         $res = $this->buildQueryResult($filter_fields, $order_field, $page, $limit);
 
         $data = [];
@@ -146,7 +127,7 @@ class Repository
         return $data;
     }
 
-    public function getTotal(array $filter_fields) : int
+    public function getTotal(array $filter_fields): int
     {
         return $this->buildQueryResult($filter_fields)->numRows();
     }

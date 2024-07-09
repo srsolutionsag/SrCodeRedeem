@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -36,20 +29,11 @@ final class ActionRepository implements Repository
     public const TABLE_NAME = 'srcr_action';
     public const TABLE_NAME_ASSIGNMENT = 'srcr_action_assignment';
     public const TABLE_NAME_LOG = 'srcr_action_log';
-    const PERFORMED = 1;
-    const REVERTED = 2;
-    /**
-     * @var \ilDBInterface
-     */
-    private $db;
-    /**
-     * @var ActionFactory
-     */
-    private $action_factory;
-    /**
-     * @var Serializer
-     */
-    private $serializer;
+    public const PERFORMED = 1;
+    public const REVERTED = 2;
+    private \ilDBInterface $db;
+    private ActionFactory $action_factory;
+    private Serializer $serializer;
 
     public function __construct()
     {
@@ -59,12 +43,12 @@ final class ActionRepository implements Repository
         $this->serializer = new Serializer();
     }
 
-    public function blank() : Action
+    public function blank(): Action
     {
         return new AssignRolesAction(); // this is the default action
     }
 
-    public function store(Action $action) : Action
+    public function store(Action $action): Action
     {
         if ($action->getId() === null) {
             return $this->insert($action);
@@ -73,7 +57,7 @@ final class ActionRepository implements Repository
         return $this->update($action);
     }
 
-    private function insert(Action $action) : Action
+    private function insert(Action $action): Action
     {
         $next_id = (int) $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
@@ -87,7 +71,7 @@ final class ActionRepository implements Repository
         return $action->withId($next_id);
     }
 
-    private function update(Action $action) : Action
+    private function update(Action $action): Action
     {
         $this->db->update(
             self::TABLE_NAME,
@@ -102,7 +86,7 @@ final class ActionRepository implements Repository
         return $action;
     }
 
-    public function assign(Token $token, Action $action) : void
+    public function assign(Token $token, Action $action): void
     {
         $this->db->insert(
             self::TABLE_NAME_ASSIGNMENT,
@@ -117,7 +101,7 @@ final class ActionRepository implements Repository
         Token $token,
         Action $action,
         RevokeSchemeRepository $revoke_scheme_repository
-    ) : void {
+    ): void {
         $revoke_scheme = $revoke_scheme_repository->getAssignment($action->getId());
 
         $this->db->manipulateF(
@@ -130,7 +114,7 @@ final class ActionRepository implements Repository
     public function divestAll(
         Token $token,
         RevokeSchemeRepository $revoke_scheme_repository
-    ) : void {
+    ): void {
         foreach ($this->getAssignments($token->getId()) as $action) {
             $this->divest($token, $action, $revoke_scheme_repository);
         }
@@ -139,7 +123,7 @@ final class ActionRepository implements Repository
     /**
      * @return Action[]
      */
-    public function getAssignments(int $token_id) : array
+    public function getAssignments(int $token_id): array
     {
         // read assignment
         $result = $this->db->queryF(
@@ -157,7 +141,7 @@ final class ActionRepository implements Repository
         return $actions;
     }
 
-    public function get(int $action_id) : ?Action
+    public function get(int $action_id): ?Action
     {
         $result = $this->db->queryF(
             'SELECT * FROM ' . self::TABLE_NAME . ' WHERE id = %s',
@@ -172,7 +156,7 @@ final class ActionRepository implements Repository
         return $this->fromDbRow($row);
     }
 
-    private function fromDbRow(array $row) : Action
+    private function fromDbRow(array $row): Action
     {
         return $this->action_factory->createByActionType(
             (int) $row['action_type'],
@@ -180,7 +164,7 @@ final class ActionRepository implements Repository
         )->withId((int) $row['id']);
     }
 
-    public function performed(Action $action, int $for_user_id, Result $result) : void
+    public function performed(Action $action, int $for_user_id, Result $result): void
     {
         try {
             $this->db->insert(
@@ -199,7 +183,7 @@ final class ActionRepository implements Repository
         }
     }
 
-    public function reverted(Action $action, int $for_user_id, Result $result) : void
+    public function reverted(Action $action, int $for_user_id, Result $result): void
     {
         try {
             $this->db->insert(
@@ -218,7 +202,7 @@ final class ActionRepository implements Repository
         }
     }
 
-    private function hasBeenReverted(Action $action, int $for_user_id) : bool
+    private function hasBeenReverted(Action $action, int $for_user_id): bool
     {
         $result = $this->db->queryF(
             'SELECT * FROM ' . self::TABLE_NAME_LOG . ' WHERE type = %s AND action_id = %s AND user_id = %s AND status = %s',
@@ -236,8 +220,8 @@ final class ActionRepository implements Repository
         TokenRepository $token_repository,
         RevokeSchemeRepository $revoke_scheme_repository,
         \DateTimeImmutable $timestamp_to_compare = null
-    ) : \Generator {
-        $timestamp_to_compare = $timestamp_to_compare ?? new \DateTimeImmutable();
+    ): \Generator {
+        $timestamp_to_compare ??= new \DateTimeImmutable();
         foreach ($token_repository->getAllAssignments() as $assignment) {
             $token = $token_repository->get($assignment->getTokenId());
             if ($token === null) {

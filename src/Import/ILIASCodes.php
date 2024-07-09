@@ -1,24 +1,22 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Import;
 
+use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
+use srag\Plugins\SrCodeRedeem\Batch\BatchRepository;
+use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
+use srag\Plugins\SrCodeRedeem\Action\ActionFactory;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Action\Type;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeType;
@@ -32,45 +30,17 @@ use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
  */
 class ILIASCodes
 {
+    private Container $container;
+    private \ilDBInterface $db;
+    private ?int $count = null;
+    private TokenRepository $token_repository;
+    private BatchRepository $batch_repository;
+    private ActionRepository $action_repository;
+    private ActionFactory $action_factory;
+    private RevokeSchemeRepository $revoke_scheme_repository;
+    private bool $delete_core_codes = true;
 
-    /**
-     * @var Container
-     */
-    private $container;
-    /**
-     * @var \ilDBInterface
-     */
-    private $db;
-    /**
-     * @var int|null
-     */
-    private $count = null;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Token\TokenRepository
-     */
-    private $token_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Batch\BatchRepository
-     */
-    private $batch_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Action\ActionRepository
-     */
-    private $action_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Action\ActionFactory
-     */
-    private $action_factory;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository
-     */
-    private $revoke_scheme_repository;
-    /**
-     * @var bool
-     */
-    private $delete_core_codes = true;
-
-    private $created_actions = [];
+    private array $created_actions = [];
 
     public function __construct()
     {
@@ -83,22 +53,19 @@ class ILIASCodes
         $this->action_factory = $this->container->actionFactory();
     }
 
-    public function count() : int
+    public function count(): int
     {
-        if ($this->count !== null) {
-            return $this->count;
-        }
-        return $this->count = $this->db->query(
+        return $this->count ?? ($this->count = $this->db->query(
             'SELECT code FROM reg_registration_codes WHERE used = 0'
-        )->numRows();
+        )->numRows());
     }
 
-    public function has() : bool
+    public function has(): bool
     {
         return $this->count() > 0;
     }
 
-    public function migrate(?RevokeScheme $override_revoke_scheme = null) : void
+    public function migrate(?RevokeScheme $override_revoke_scheme = null): void
     {
         $res = $this->db->query('SELECT * FROM reg_registration_codes WHERE used = 0');
 

@@ -1,21 +1,15 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
- *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
+ * https://sr.solutions
  *
  *********************************************************************/
 
+use srag\Plugins\SrCodeRedeem\Repositories;
+use Psr\Http\Message\ResponseInterface;
 use srag\Plugins\SrCodeRedeem\Token\MultiTokenForm;
 use srag\Plugins\SrCodeRedeem\Action\ActionForm;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeForm;
@@ -38,15 +32,9 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
     public const CMD_EDIT_REVOKE_SCHEME = 'editRevokeScheme';
     private const CMD_DOWNLOAD_FILTERED = 'downloadFiltered';
 
-    private $multi_form;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Repositories
-     */
-    private $repositories;
-    /**
-     * @var \Psr\Http\Message\ResponseInterface
-     */
-    private $response;
+    private MultiTokenForm $multi_form;
+    private Repositories $repositories;
+    private ResponseInterface $response;
     /**
      * @var \ILIAS\DI\HTTPServices
      */
@@ -65,7 +53,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         $this->http = $this->container->dic()->http();
     }
 
-    protected function index() : void
+    protected function index(): void
     {
         $this->container->dic()->toolbar()->addComponent(
             $this->ui_factory->button()->primary(
@@ -94,7 +82,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         );
     }
 
-    protected function applyFilter() : void
+    protected function applyFilter(): void
     {
         $listing = new TokenListing($this->repositories);
         $listing->getFilter();
@@ -102,7 +90,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         $this->ctrl->redirect($this, self::CMD_INDEX);
     }
 
-    protected function downloadFiltered() : void
+    protected function downloadFiltered(): void
     {
         $listing = new TokenListing($this->repositories);
         $filter_data = $listing->getFilterData();
@@ -118,7 +106,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
             $this->translator->txt('token_redeemed_on'),
         ], ";");
 
-        array_walk($filtered_data, function (PresentationDTO $t) use ($stream) : void {
+        array_walk($filtered_data, function (PresentationDTO $t) use ($stream): void {
             $actions = $this->repositories->actions()->getAssignments($t->getTokenId());
 
             $action_string = '';
@@ -144,14 +132,14 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         $this->http->close();
     }
 
-    protected function addTokens() : void
+    protected function addTokens(): void
     {
         $this->render(
             $this->multi_form->asForm()
         );
     }
 
-    protected function createTokens() : void
+    protected function createTokens(): void
     {
         $builder = new TokenBuilder();
         if (!$builder->buildAndStore(
@@ -168,7 +156,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         $this->ctrl->redirect($this, self::CMD_INDEX);
     }
 
-    protected function confirmDeleteToken() : void
+    protected function confirmDeleteToken(): void
     {
         $token_id = (int) ($this->request->getQueryParams()[self::P_TOKEN_ID] ?? -1);
 
@@ -188,12 +176,12 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
     protected function setupGlobalTemplate(
         ilGlobalTemplateInterface $template,
         ilSrCrTabManager $tabs
-    ) : void {
+    ): void {
         $template->setTitle($this->translator->txt("administrate_tokens"));
         $tabs->addConfigurationTab(true, ilSrCrTabManager::TAB_ADMINISTRATE_TOKENS);
     }
 
-    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command) : bool
+    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command): bool
     {
         return $access_handler->isAdministrator();
     }

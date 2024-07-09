@@ -1,24 +1,20 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Revoke;
 
+use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
+use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeExpiryDateComputer;
 
@@ -27,23 +23,10 @@ use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeExpiryDateComputer;
  */
 class RevokeRepository
 {
-
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Token\TokenRepository
-     */
-    private $token_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Action\ActionRepository
-     */
-    private $action_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository
-     */
-    private $revoke_scheme_repository;
-    /**
-     * @var SchemeExpiryDateComputer
-     */
-    private $expiry_date;
+    private TokenRepository $token_repository;
+    private ActionRepository $action_repository;
+    private RevokeSchemeRepository $revoke_scheme_repository;
+    private SchemeExpiryDateComputer $expiry_date;
 
     public function __construct()
     {

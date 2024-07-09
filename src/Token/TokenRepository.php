@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -33,22 +26,11 @@ class TokenRepository implements Repository
 {
     public const TABLE_NAME = 'srcr_token';
     public const TABLE_NAME_ASSIGNMENT = 'srcr_token_assignment';
-    /**
-     * @var \ilObjUser
-     */
-    private $user;
-    /**
-     * @var \ilDBInterface
-     */
-    private $db;
-    /**
-     * @var CoreLikeTokenStringGenerator
-     */
-    private $generator;
-    /**
-     * @var array
-     */
-    private $id_cache = [];
+    public const DATE_FORMAT = 'Y-m-d\TH:i:s';
+    private \ilObjUser $user;
+    private \ilDBInterface $db;
+    private CoreLikeTokenStringGenerator $generator;
+    private array $id_cache = [];
 
     public function __construct()
     {
@@ -58,18 +40,18 @@ class TokenRepository implements Repository
         $this->generator = new CoreLikeTokenStringGenerator();
     }
 
-    public function isRedeemed(Token $token) : bool
+    public function isRedeemed(Token $token): bool
     {
         $assignment = $this->getAssignment($token);
         return $assignment !== null && $assignment->isRedeemed();
     }
 
-    public function isAssigned(Token $token) : bool
+    public function isAssigned(Token $token): bool
     {
         return $this->getAssignment($token) !== null;
     }
 
-    public function getAllAssignments() : \Generator
+    public function getAllAssignments(): \Generator
     {
         $result = $this->db->query('SELECT * FROM ' . self::TABLE_NAME_ASSIGNMENT);
         while ($row = $this->db->fetchAssoc($result)) {
@@ -81,7 +63,7 @@ class TokenRepository implements Repository
         }
     }
 
-    private function getAssignments(Token $token) : array
+    private function getAssignments(Token $token): array
     {
         $result = $this->db->queryF(
             'SELECT * FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE token_id = %s',
@@ -99,12 +81,12 @@ class TokenRepository implements Repository
         return $assignments;
     }
 
-    public function getAssignment(Token $token) : ?TokenAssignment
+    public function getAssignment(Token $token): ?TokenAssignment
     {
         return $this->getAssignments($token)[0] ?? null;
     }
 
-    private function fromDbRow($row) : Token
+    private function fromDbRow(array $row): Token
     {
         return new Token(
             (int) $row['id'],
@@ -116,7 +98,7 @@ class TokenRepository implements Repository
         );
     }
 
-    public function get(int $token_id) : ?Token
+    public function get(int $token_id): ?Token
     {
         if (isset($this->id_cache[$token_id])) {
             return $this->id_cache[$token_id];
@@ -134,7 +116,7 @@ class TokenRepository implements Repository
         return $this->id_cache[$token_id] = $this->fromDbRow($row);
     }
 
-    public function hasTokenString(string $token_string) : bool
+    public function hasTokenString(string $token_string): bool
     {
         $result = $this->db->queryF(
             'SELECT * FROM ' . self::TABLE_NAME . ' WHERE token = %s',
@@ -144,7 +126,7 @@ class TokenRepository implements Repository
         return $this->db->numRows($result) > 0;
     }
 
-    public function blank() : Token
+    public function blank(): Token
     {
         do {
             $token_string = $this->generator->generate();
@@ -163,7 +145,7 @@ class TokenRepository implements Repository
         );
     }
 
-    public function new(string $token_string) : Token
+    public function new(string $token_string): Token
     {
         if ($this->hasTokenString($token_string)) {
             throw new \InvalidArgumentException('Token string already exists');
@@ -181,7 +163,7 @@ class TokenRepository implements Repository
         );
     }
 
-    public function store(Token $token) : Token
+    public function store(Token $token): Token
     {
         if ($token->getId() === null) {
             return $this->insert($token);
@@ -189,15 +171,15 @@ class TokenRepository implements Repository
         return $this->update($token);
     }
 
-    private function update(Token $token) : Token
+    private function update(Token $token): Token
     {
         $this->db->update(
             self::TABLE_NAME,
             [
                 'token' => $token->getToken(),
-                'created' => $token->getCreated()->format(DATE_ATOM),
+                'created' => $token->getCreated()->format(self::DATE_FORMAT),
                 'createad_by' => $token->getCreatedBy(),
-                'modified' => $token->getModified()->format(DATE_ATOM),
+                'modified' => $token->getModified()->format(self::DATE_FORMAT),
                 'modified_by' => $token->getModifiedBy(),
             ],
             [
@@ -207,7 +189,7 @@ class TokenRepository implements Repository
         return $token;
     }
 
-    private function insert(Token $token) : Token
+    private function insert(Token $token): Token
     {
         $next_id = (int) $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
@@ -215,16 +197,16 @@ class TokenRepository implements Repository
             [
                 'id' => ['integer', $next_id],
                 'token' => ['text', $token->getToken()],
-                'created' => ['timestamp', $token->getCreated()->format(DATE_ATOM)],
+                'created' => ['timestamp', $token->getCreated()->format(self::DATE_FORMAT)],
                 'created_by' => ['integer', $token->getCreatedBy()],
-                'modified' => ['timestamp', $token->getModified()->format(DATE_ATOM)],
+                'modified' => ['timestamp', $token->getModified()->format(self::DATE_FORMAT)],
                 'modified_by' => ['integer', $token->getModifiedBy()],
             ]
         );
         return $token->withId($next_id);
     }
 
-    public function getByTokenString(string $token_string) : ?Token
+    public function getByTokenString(string $token_string): ?Token
     {
         $result = $this->db->queryF(
             'SELECT id FROM ' . self::TABLE_NAME . ' WHERE token = %s',
@@ -238,7 +220,7 @@ class TokenRepository implements Repository
         return $this->get((int) $row['id']);
     }
 
-    public function isValidTokenString(string $token) : bool
+    public function isValidTokenString(string $token): bool
     {
         $token = $this->getByTokenString($token);
         if ($token === null) {
@@ -247,7 +229,7 @@ class TokenRepository implements Repository
         return $this->isValidToken($token);
     }
 
-    public function isValidToken(Token $token) : bool
+    public function isValidToken(Token $token): bool
     {
         if ($token->getId() === null) {
             return false;
@@ -255,22 +237,19 @@ class TokenRepository implements Repository
         if ($this->isAssigned($token)) {
             return false;
         }
-        if ($this->isRedeemed($token)) {
-            return false;
-        }
-        return true;
+        return !$this->isRedeemed($token);
     }
 
     public function redeem(
         Token $token,
         int $for_user_id
-    ) : void {
+    ): void {
         $this->db->insert(
             self::TABLE_NAME_ASSIGNMENT,
             [
                 'token_id' => ['integer', $token->getId()],
                 'user_id' => ['integer', $for_user_id],
-                'redeemed' => ['timestamp', (new \DateTimeImmutable())->format(DATE_ATOM)],
+                'redeemed' => ['timestamp', (new \DateTimeImmutable())->format(self::DATE_FORMAT)],
             ]
         );
     }
@@ -280,7 +259,7 @@ class TokenRepository implements Repository
         BatchRepository $batch_repository,
         ActionRepository $action_repository,
         RevokeSchemeRepository $revoke_scheme_repository
-    ) : void {
+    ): void {
         $batch_repository->diverst($token);
         $action_repository->divestAll($token, $revoke_scheme_repository);
 
@@ -294,7 +273,7 @@ class TokenRepository implements Repository
     /**
      * @return \Generator|Token[]
      */
-    public function getTokenForUser(int $user_id) : \Generator
+    public function getTokenForUser(int $user_id): \Generator
     {
         $result = $this->db->queryF(
             'SELECT token_id FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE user_id = %s',

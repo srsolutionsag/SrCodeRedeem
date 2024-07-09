@@ -1,24 +1,21 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem;
 
+use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
+use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
+use srag\Plugins\SrCodeRedeem\Action\Handler\Factory;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeExpiryDateComputer;
 
 /**
@@ -26,31 +23,13 @@ use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeExpiryDateComputer;
  */
 abstract class BasePerformer
 {
-    /**
-     * @var SchemeExpiryDateComputer
-     */
-    protected $expiry_date;
+    protected SchemeExpiryDateComputer $expiry_date;
 
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Token\TokenRepository
-     */
-    protected $token_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Action\ActionRepository
-     */
-    protected $action_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository
-     */
-    protected $revoke_scheme_repository;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Action\Handler\Factory
-     */
-    protected $handler_factory;
-    /**
-     * @var \ilSrCrTranslator
-     */
-    protected $translator;
+    protected TokenRepository $token_repository;
+    protected ActionRepository $action_repository;
+    protected RevokeSchemeRepository $revoke_scheme_repository;
+    protected Factory $handler_factory;
+    protected \ilSrCrTranslator $translator;
 
     public function __construct()
     {

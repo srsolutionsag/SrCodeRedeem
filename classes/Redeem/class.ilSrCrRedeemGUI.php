@@ -1,23 +1,15 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- *
- * @author Fabian Schmid <fabian@sr.solutions>
- */
+ *********************************************************************/
 
 declare(strict_types=1);
+use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemForm;
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemPerformer;
@@ -27,14 +19,8 @@ use srag\Plugins\SrCodeRedeem\Redeem\RedeemPerformer;
  */
 class ilSrCrRedeemGUI extends ilSrCrAbstractGUI
 {
-    /**
-     * @var RedeemPerformer
-     */
-    private $redeem;
-    /**
-     * @var \srag\Plugins\SrCodeRedeem\Token\TokenRepository
-     */
-    private $token_repository;
+    private RedeemPerformer $redeem;
+    private TokenRepository $token_repository;
 
     public function __construct()
     {
@@ -43,18 +29,18 @@ class ilSrCrRedeemGUI extends ilSrCrAbstractGUI
         $this->token_repository = $this->container->repositories()->tokens();
     }
 
-    protected function setupGlobalTemplate(ilGlobalTemplateInterface $template, ilSrCrTabManager $tabs) : void
+    protected function setupGlobalTemplate(ilGlobalTemplateInterface $template, ilSrCrTabManager $tabs): void
     {
         $template->setTitle($this->translator->txt("redeem_code"));
         $tabs->setBackTab($this->getBackTarget());
     }
 
-    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command) : bool
+    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command): bool
     {
         return !$access_handler->isAnonymous();
     }
 
-    protected function index() : void
+    protected function index(): void
     {
         $redeem_form = new RedeemForm(
             $this->container->dic()->ctrl()->getFormAction($this)
@@ -100,7 +86,7 @@ class ilSrCrRedeemGUI extends ilSrCrAbstractGUI
         );
     }
 
-    protected function getBackTarget() : string
+    protected function getBackTarget(): string
     {
         $referrer = $this->container->dic()->http()->request()->getHeader(
             'referer'

@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -34,10 +27,7 @@ class AbsoluteDate extends BaseRevokeScheme implements RevokeScheme
 {
     use FormElementHelper;
 
-    /**
-     * @var Options
-     */
-    private $options;
+    private Options $options;
 
     public function __construct()
     {
@@ -79,9 +69,7 @@ class AbsoluteDate extends BaseRevokeScheme implements RevokeScheme
                         $this->translator()->txt('revoke_scheme_' . $this->getType())
                     )
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($data) {
-                            return $this;
-                        })
+                        $this->createCustomTrafo(fn ($data): self => $this)
                     );
     }
 

@@ -1,24 +1,19 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Revoke;
 
+use srag\Plugins\SrCodeRedeem\Token\TokenAssignment;
+use srag\Plugins\SrCodeRedeem\Action\Action;
 use srag\Plugins\SrCodeRedeem\BasePerformer;
 use srag\Plugins\SrCodeRedeem\Token\Token;
 use srag\Plugins\SrCodeRedeem\Result\ResultCollection;
@@ -29,7 +24,7 @@ use srag\Plugins\SrCodeRedeem\Result\Result;
  */
 class RevokePerformer extends BasePerformer
 {
-    protected $dry_run = true;
+    protected bool $dry_run;
 
     public function __construct(bool $dry_run)
     {
@@ -38,10 +33,10 @@ class RevokePerformer extends BasePerformer
     }
 
     protected function handleSupersedingActions(
-        \srag\Plugins\SrCodeRedeem\Token\TokenAssignment $assignment,
+        TokenAssignment $assignment,
         Token $token,
-        \srag\Plugins\SrCodeRedeem\Action\Action $action
-    ) : \srag\Plugins\SrCodeRedeem\Action\Action {
+        Action $action
+    ): Action {
         foreach ($this->token_repository->getTokenForUser($assignment->getUserId()) as $other_token) {
             if ($other_token == $token) { // must be == at the moment
                 continue; // we do not need the same token again
@@ -67,12 +62,12 @@ class RevokePerformer extends BasePerformer
         return $action;
     }
 
-    public function setDryRun(bool $dry_run) : void
+    public function setDryRun(bool $dry_run): void
     {
         $this->dry_run = $dry_run;
     }
 
-    public function revoke(Token $token) : ResultCollection
+    public function revoke(Token $token): ResultCollection
     {
         $result_collection = new ResultCollection();
 

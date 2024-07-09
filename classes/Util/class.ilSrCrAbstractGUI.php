@@ -1,17 +1,9 @@
 <?php
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
- *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
+ * https://sr.solutions
  *
  *********************************************************************/
 
@@ -56,22 +48,13 @@ abstract class ilSrCrAbstractGUI
      */
     protected const MSG_PERMISSION_DENIED = 'msg_permission_denied';
 
-    /**
-     * @var ilSrCrAccessHandler
-     */
-    private $access_handler;
-    /**
-     * @var ilSrCrTabManager
-     */
-    private $tab_manager;
+    private \ilSrCrAccessHandler $access_handler;
+    private \ilSrCrTabManager $tab_manager;
     /**
      * @var \srag\Plugins\SrCodeRedeem\Workflow\WorkflowContainerRepository
      */
     protected $workflows;
-    /**
-     * @var Container
-     */
-    protected $container;
+    protected Container $container;
     /**
      * @var Configs
      */
@@ -79,7 +62,7 @@ abstract class ilSrCrAbstractGUI
     /**
      * @var Translator
      */
-    protected $translator;
+    protected \ilSrCrTranslator $translator;
 
     // ILIAS dependencies:
 
@@ -177,8 +160,8 @@ abstract class ilSrCrAbstractGUI
 
         // if base_class is ilUIPluginRouterGUI, we need to render the template
         if (strtolower($this->container->dic()->http()->request()->getQueryParams()['baseClass'] ?? '') === strtolower(
-                ilUIPluginRouterGUI::class
-            )) {
+            ilUIPluginRouterGUI::class
+        )) {
             $this->container->dic()->ui()->mainTemplate()->printToStdout();
         }
     }

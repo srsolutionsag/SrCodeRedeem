@@ -1,18 +1,10 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
- *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
+ * https://sr.solutions
  *
  *********************************************************************/
 
@@ -35,14 +27,8 @@ class ilSrCodeRedeemDispatcherGUI
     public const ORIGIN_TYPE_REPOSITORY = 1;
     public const ORIGIN_TYPE_ADMINISTRATION = 2;
     public const ORIGIN_TYPE_UNKNOWN = 4;
-    /**
-     * @var Container
-     */
-    protected $container;
-    /**
-     * @var ilGlobalTemplateInterface
-     */
-    protected $global_template;
+    protected Container $container;
+    protected ilGlobalTemplateInterface $global_template;
 
     /**
      * @var ilCtrl
@@ -60,7 +46,7 @@ class ilSrCodeRedeemDispatcherGUI
         $this->container = Container::getInstance();
     }
 
-    public function executeCommand() : void
+    public function executeCommand(): void
     {
         $next_class = $this->ctrl->getNextClass();
 
@@ -96,7 +82,7 @@ class ilSrCodeRedeemDispatcherGUI
      *
      * @return int
      */
-    public static function getOriginType() : int
+    public static function getOriginType(): int
     {
         global $DIC;
         $call_history = $DIC->ctrl()->getCallHistory();
@@ -127,7 +113,7 @@ class ilSrCodeRedeemDispatcherGUI
      * @param string $cmd
      * @return string
      */
-    public static function getLinkTarget(string $class, string $cmd) : string
+    public static function getLinkTarget(string $class, string $cmd): string
     {
         global $DIC;
 
@@ -147,7 +133,7 @@ class ilSrCodeRedeemDispatcherGUI
      *
      * @param string $class_name
      */
-    protected function safelyForward(string $class_name) : void
+    protected function safelyForward(string $class_name): void
     {
         try {
             $this->ctrl->forwardCommand(new $class_name());
@@ -161,7 +147,7 @@ class ilSrCodeRedeemDispatcherGUI
         }
     }
 
-    private function isDebugModeEnabled() : bool
+    private function isDebugModeEnabled(): bool
     {
         return true; // TODO move to config
     }
@@ -172,16 +158,15 @@ class ilSrCodeRedeemDispatcherGUI
      * @param Throwable $exception
      * @return string
      */
-    protected function getExceptionString(Throwable $exception) : string
+    protected function getExceptionString(Throwable $exception): string
     {
         $message = "{$exception->getMessage()} : ";
         $message .= "<br /><br />";
-        $message .= str_replace(
+
+        return $message . str_replace(
             PHP_EOL,
             "<br />",
             $exception->getTraceAsString()
         );
-
-        return $message;
     }
 }

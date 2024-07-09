@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -26,18 +19,9 @@ class Batch
 {
     public const CONTEXT_ADMINISTRATION = 1;
     public const CONTEXT_CORE_IMPORT = 2;
-    /**
-     * @var int|null
-     */
-    protected $id;
-    /**
-     * @var string
-     */
-    protected $title = '';
-    /**
-     * @var int
-     */
-    protected $context = self::CONTEXT_ADMINISTRATION;
+    protected ?int $id;
+    protected string $title;
+    protected int $context;
 
     public function __construct(?int $id, string $title, int $context)
     {

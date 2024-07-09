@@ -1,24 +1,18 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Presentation\Listing;
 
+use ILIAS\UI\Factory;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Repositories;
 use ILIAS\UI\Component\Table\PresentationRow;
@@ -36,30 +30,12 @@ class TokenListing
 {
     public const PAGE = 'page';
 
-    /**
-     * @var \ILIAS\UI\Factory
-     */
-    private $ui_factory;
-    /**
-     * @var Repositories
-     */
-    private $repositories;
-    /**
-     * @var \ilCtrl
-     */
-    private $ctrl;
-    /**
-     * @var \ilSrCrTranslator
-     */
-    private $translator;
-    /**
-     * @var SchemeExpiryDateComputer
-     */
-    private $scheme_expirations;
-    /**
-     * @var \ilUIFilterService
-     */
-    private $filter_service;
+    private Factory $ui_factory;
+    private Repositories $repositories;
+    private \ilCtrlInterface $ctrl;
+    private \ilSrCrTranslator $translator;
+    private SchemeExpiryDateComputer $scheme_expirations;
+    private \ilUIFilterService $filter_service;
     /**
      * @var \ILIAS\DI\HTTPServices
      */
@@ -80,17 +56,17 @@ class TokenListing
     /**
      * @return int
      */
-    protected function determinePage() : int
+    protected function determinePage(): int
     {
         return (int) ($this->http->request()->getQueryParams()[self::PAGE] ?? 0);
     }
 
-    public function getFilterData(?Filter $filter = null) : ?array
+    public function getFilterData(?Filter $filter = null): ?array
     {
-        return $this->filter_service->getData($filter === null ? $this->getFilter() : $filter);
+        return $this->filter_service->getData($filter ?? $this->getFilter());
     }
 
-    public function getFilter() : Filter
+    public function getFilter(): Filter
     {
         return $this->filter_service->standard(
             'token_filter',
@@ -121,7 +97,7 @@ class TokenListing
         );
     }
 
-    private function getPagination(TokenListingViewControl $view) : Pagination
+    private function getPagination(TokenListingViewControl $view): Pagination
     {
         return $this->ui_factory->viewControl()
                                 ->pagination()
@@ -141,7 +117,7 @@ class TokenListing
                                 );
     }
 
-    private function getTable(TokenListingViewControl $view) : Presentation
+    private function getTable(TokenListingViewControl $view): Presentation
     {
         return $this->ui_factory->table()
                                 ->presentation(
@@ -159,7 +135,7 @@ class TokenListing
                                 );
     }
 
-    public function getComponents() : array
+    public function getComponents(): array
     {
         $filter = $this->getFilter();
         $filter_data = $this->getFilterData($filter) ?? [];
@@ -176,12 +152,12 @@ class TokenListing
     /**
      * @return \Closure
      */
-    protected function getMapping() : \Closure
+    protected function getMapping(): \Closure
     {
         return function (
             PresentationRow $row,
             PresentationDTO $dto
-        ) : PresentationRow {
+        ): PresentationRow {
             $created_on = $dto->getCreatedOn() === null
                 ? $this->translator->txt('unknown')
                 : $dto->getCreatedOn()->format('d.m.Y H:i:s');
@@ -204,7 +180,7 @@ class TokenListing
                 }
 
                 $action_info[$this->translator->txt('action_' . $action->getType()) . ': '] = $action->getOptions(
-                    )->getAsPresentationString()
+                )->getAsPresentationString()
                     . '<br>'
                     . $this->translator->txt('valid_to')
                     . ': ' . $expiry_date;
@@ -229,7 +205,7 @@ class TokenListing
         };
     }
 
-    private function buildActions(PresentationDTO $token) : Standard
+    private function buildActions(PresentationDTO $token): Standard
     {
         $this->ctrl->setParameterByClass(
             \ilSrCrTokenAdministrationGUI::class,

@@ -1,19 +1,12 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- */
+ *********************************************************************/
 
 declare(strict_types=1);
 
@@ -29,22 +22,16 @@ use ILIAS\UI\Component\Input\Field\Input;
  */
 class MultiTokenForm extends BaseForm
 {
-    /**
-     * @var ActionForm
-     */
-    private $action_form;
-    /**
-     * @var RevokeSchemeForm
-     */
-    private $validity_form;
+    private ActionForm $action_form;
+    private RevokeSchemeForm $validity_form;
 
     public function __construct(
-        ActionForm $action_form,
+        ActionForm $formAction_form,
         RevokeSchemeForm $validity_form,
         ?string $action = null
     ) {
         parent::__construct($action, $this->translator()->txt('create_tokens'));
-        $this->action_form = $action_form;
+        $this->action_form = $formAction_form;
         $this->validity_form = $validity_form;
     }
 
@@ -64,15 +51,11 @@ class MultiTokenForm extends BaseForm
                  ),
             $this->action_form->asSection()
                               ->withAdditionalTransformation(
-                                  $this->createCustomTrafo(function ($data) {
-                                      return $data[0];
-                                  })
+                                  $this->createCustomTrafo(fn ($data) => $data[0])
                               ),
             $this->validity_form->asSection()
                                 ->withAdditionalTransformation(
-                                    $this->createCustomTrafo(function ($data) {
-                                        return $data[0];
-                                    })
+                                    $this->createCustomTrafo(fn ($data) => $data[0])
                                 ),
         ];
 

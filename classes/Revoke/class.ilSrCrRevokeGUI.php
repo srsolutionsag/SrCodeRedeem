@@ -1,23 +1,18 @@
 <?php
 
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
+ * https://sr.solutions
  *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
- *
- * @author Fabian Schmid <fabian@sr.solutions>
- */
+ *********************************************************************/
 
 declare(strict_types=1);
+use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
+use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
+use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
+use ILIAS\UI\Component\Input\Container\Form\Standard;
 
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemForm;
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemPerformer;
@@ -29,13 +24,10 @@ use srag\Plugins\SrCodeRedeem\Revoke\RevokePerformer;
 class ilSrCrRevokeGUI extends ilSrCrAbstractGUI
 {
     protected const CMD_PERFORM_DRY_RUN = 'performDryRun';
-    /**
-     * @var RevokePerformer
-     */
-    private $revoke_performer;
-    private $revoke_scheme_repository;
-    private $token_repository;
-    private $action_repository;
+    private RevokePerformer $revoke_performer;
+    private RevokeSchemeRepository $revoke_scheme_repository;
+    private TokenRepository $token_repository;
+    private ActionRepository $action_repository;
 
     public function __construct()
     {
@@ -46,18 +38,18 @@ class ilSrCrRevokeGUI extends ilSrCrAbstractGUI
         $this->revoke_performer = $this->container->revokePerformer();
     }
 
-    protected function setupGlobalTemplate(ilGlobalTemplateInterface $template, ilSrCrTabManager $tabs) : void
+    protected function setupGlobalTemplate(ilGlobalTemplateInterface $template, ilSrCrTabManager $tabs): void
     {
         $template->setTitle($this->translator->txt(ilSrCrTabManager::TAB_REVOKE_PERFORMER));
         $tabs->addConfigurationTab(true, ilSrCrTabManager::TAB_REVOKE_PERFORMER);
     }
 
-    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command) : bool
+    protected function canUserExecute(ilSrCrAccessHandler $access_handler, string $command): bool
     {
         return $access_handler->isAdministrator();
     }
 
-    protected function index() : void
+    protected function index(): void
     {
         $this->renderMultiple(
             [
@@ -69,7 +61,7 @@ class ilSrCrRevokeGUI extends ilSrCrAbstractGUI
         );
     }
 
-    protected function performDryRun() : void
+    protected function performDryRun(): void
     {
         $form = $this->buildDateForm()->withRequest($this->request);
         $data = $form->getData();
@@ -102,9 +94,9 @@ class ilSrCrRevokeGUI extends ilSrCrAbstractGUI
     }
 
     /**
-     * @return \ILIAS\UI\Component\Input\Container\Form\Standard
+     * @return Standard
      */
-    protected function buildDateForm() : \ILIAS\UI\Component\Input\Container\Form\Standard
+    protected function buildDateForm(): Standard
     {
         return $this->ui_factory->input()->container()->form()->standard(
             $this->ctrl->getFormAction($this, self::CMD_PERFORM_DRY_RUN),

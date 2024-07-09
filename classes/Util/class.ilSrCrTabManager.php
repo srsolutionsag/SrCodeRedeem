@@ -1,17 +1,9 @@
 <?php
-/**
- * This file is part of ILIAS, a powerful learning management system
- * published by ILIAS open source e-Learning e.V.
+/*********************************************************************
+ * This Code is licensed under the GPL-3.0 License and is Part of a
+ * ILIAS Plugin developed by sr solutions ag in Switzerland.
  *
- * ILIAS is licensed with the GPL-3.0,
- * see https://www.gnu.org/licenses/gpl-3.0.en.html
- * You should have received a copy of said license along with the
- * source code, too.
- *
- * If this is not the case or you just want to try ILIAS, you'll find
- * us at:
- * https://www.ilias.de
- * https://github.com/ILIAS-eLearning
+ * https://sr.solutions
  *
  *********************************************************************/
 
@@ -39,34 +31,22 @@ class ilSrCrTabManager
     protected const MSG_BACK_TO = 'msg_back_to';
     public const TAB_ADMINISTRATE_TOKENS = 'administrate_tokens';
     public const TAB_REVOKE_PERFORMER = 'revoke_performer';
-    /**
-     * @var Container
-     */
-    protected $container;
+    protected Container $container;
     /**
      * @var Translator
      */
-    protected $translator;
+    protected \ilSrCrTranslator $translator;
 
-    /**
-     * @var ilSrCrAccessHandler
-     */
-    protected $access_handler;
+    protected \ilSrCrAccessHandler $access_handler;
 
-    /**
-     * @var ilTabsGUI
-     */
-    protected $tabs;
+    protected \ilTabsGUI $tabs;
 
     /**
      * @var ilCtrl
      */
-    protected $ctrl;
+    protected \ilCtrlInterface $ctrl;
 
-    /**
-     * @var int
-     */
-    protected $origin;
+    protected int $origin;
 
     public function __construct(
         Container $container
@@ -79,7 +59,7 @@ class ilSrCrTabManager
         $this->container = $container;
     }
 
-    public function addConfigurationTab(bool $is_active = false, string $activated_feature = null) : self
+    public function addConfigurationTab(bool $is_active = false, string $activated_feature = null): self
     {
         // add plugin-configuration tab only for administrator
         if (!$this->access_handler->isAdministrator()) {
@@ -117,7 +97,7 @@ class ilSrCrTabManager
         return $this;
     }
 
-    public function addFeaturesSubTabs(string $active_feature = null) : self
+    public function addFeaturesSubTabs(string $active_feature = null): self
     {
         if (!$this->access_handler->isAdministrator()) {
             return $this;
@@ -147,7 +127,7 @@ class ilSrCrTabManager
         return $this;
     }
 
-    public function setBackTab(string $url) : self
+    public function setBackTab(string $url): self
     {
         $this->tabs->setBackTarget(
             $this->translator->txt(self::MSG_BACK_TO),
@@ -162,7 +142,7 @@ class ilSrCrTabManager
      * @param string $tab_id
      * @return self
      */
-    public function setActiveTab(string $tab_id) : self
+    public function setActiveTab(string $tab_id): self
     {
         $this->tabs->activateTab($tab_id);
         return $this;
@@ -173,7 +153,7 @@ class ilSrCrTabManager
      *
      * @return $this
      */
-    public function deactivateTabs() : self
+    public function deactivateTabs(): self
     {
         $this->setActiveTab('§');
         return $this;
@@ -184,7 +164,7 @@ class ilSrCrTabManager
      *
      * @return bool
      */
-    protected function inAdministration() : bool
+    protected function inAdministration(): bool
     {
         return (ilSrCodeRedeemDispatcherGUI::ORIGIN_TYPE_ADMINISTRATION === $this->origin);
     }
@@ -194,7 +174,7 @@ class ilSrCrTabManager
      *
      * @return bool
      */
-    protected function inRepository() : bool
+    protected function inRepository(): bool
     {
         return (ilSrCodeRedeemDispatcherGUI::ORIGIN_TYPE_REPOSITORY === $this->origin);
     }
