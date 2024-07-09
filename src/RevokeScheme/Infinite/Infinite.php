@@ -17,7 +17,7 @@
 
 declare(strict_types=1);
 
-namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Never;
+namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Infinite;
 
 use srag\Plugins\SrCodeRedeem\RevokeScheme\BaseRevokeScheme;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
@@ -30,7 +30,7 @@ use srag\Plugins\SrCodeRedeem\Translator;
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
  */
-class Never extends BaseRevokeScheme implements RevokeScheme
+class Infinite extends BaseRevokeScheme implements RevokeScheme
 {
     use FormElementHelper;
 

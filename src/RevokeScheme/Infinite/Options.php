@@ -17,7 +17,7 @@
 
 declare(strict_types=1);
 
-namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Never;
+namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Infinite;
 
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeOptions;
 use ILIAS\UI\Component\Input\Field\Input;

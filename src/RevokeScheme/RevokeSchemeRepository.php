@@ -23,7 +23,7 @@ use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Helper\Serializer;
 use srag\Plugins\SrCodeRedeem\Action\Action;
 use srag\Plugins\SrCodeRedeem\Repository;
-use srag\Plugins\SrCodeRedeem\RevokeScheme\Never\Never;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\Infinite\Infinite;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RelativeDate\RelativeDate;
 
 /**
@@ -154,7 +154,7 @@ final class RevokeSchemeRepository implements Repository
 
     public function getAssignment(int $action_id) : RevokeScheme
     {
-        return $this->getAssignments($action_id)[0] ?? new Never();
+        return $this->getAssignments($action_id)[0] ?? new Infinite();
     }
 
     private function get(int $scheme_id) : ?RevokeScheme

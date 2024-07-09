@@ -19,7 +19,7 @@ declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\RevokeScheme;
 
-use srag\Plugins\SrCodeRedeem\RevokeScheme\Never\Never;
+use srag\Plugins\SrCodeRedeem\RevokeScheme\Infinite\Infinite;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RelativeDate\RelativeDate;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\AbsoluteDate\AbsoluteDate;
 
@@ -32,7 +32,7 @@ final class RevokeSchemeFactory
     {
         switch ($scheme_type) {
             case SchemeType::UNLIMITED:
-                $scheme = new Never();
+                $scheme = new Infinite();
                 $scheme->importData($options);
                 return $scheme;
             case SchemeType::RELATIVE_DATE:
