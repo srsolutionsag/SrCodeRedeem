@@ -8,8 +8,6 @@
  *
  *********************************************************************/
 
-use srag\Plugins\SrCodeRedeem\Provider\Tool\CollectedMainBarProvider;
-use srag\Plugins\SrCodeRedeem\GlobalScreen\ToolProviderextends;
 use srag\Plugins\SrCodeRedeem\GlobalScreen\MainBarProvider;
 use ILIAS\GlobalScreen\Provider\PluginProviderCollection;
 use ILIAS\GlobalScreen\Provider\ProviderCollection;
@@ -20,9 +18,6 @@ use srag\Plugins\SrCodeRedeem\Batch\BatchRepository;
 use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
-
-/** @noRector */
-require_once(__DIR__ . '/../vendor/autoload.php');
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -48,14 +43,16 @@ class ilSrCodeRedeemPlugin extends ilCronHookPlugin
         }
         global $DIC;
         // $this->updateLanguages();
-        $this->provider_collection = $this->provider_collection instanceof ProviderCollection
-            ? $this->provider_collection
-            : new PluginProviderCollection();
+        if ($DIC->isDependencyAvailable('globalScreen')) {
+            $this->provider_collection = $this->provider_collection instanceof ProviderCollection
+                ? $this->provider_collection
+                : new PluginProviderCollection();
 
-        // $this->provider_collection->setToolProvider(new ToolProvider($DIC, $this));
-        // $this->provider_collection->setModificationProvider(new ModificationProvider($DIC, $this));
-        $this->provider_collection->setMainBarProvider(new MainBarProvider($DIC, $this));
-        $this->provider_collection->setMetaBarProvider(new MetaBarProvider($DIC, $this));
+            // $this->provider_collection->setToolProvider(new ToolProvider($DIC, $this));
+            // $this->provider_collection->setModificationProvider(new ModificationProvider($DIC, $this));
+            $this->provider_collection->setMainBarProvider(new MainBarProvider($DIC, $this));
+            $this->provider_collection->setMetaBarProvider(new MetaBarProvider($DIC, $this));
+        }
     }
 
     public function promoteGlobalScreenProvider(): AbstractStaticPluginMainMenuProvider
