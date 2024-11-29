@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 3.0.0
+- [FEATURE] ILIAS 9 Support
+
 ## Version 2.0.1
 - [FIX] support CLI installation
 
