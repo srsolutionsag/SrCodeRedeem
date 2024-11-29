@@ -1,7 +1,9 @@
 # Changelog
 
-## Version 2.0.0
+## Version 2.0.1
+- [FIX] support CLI installation
 
+## Version 2.0.0
 - [FEATURE] ILIAS 8 Support
 - [FIX] switched name Never to Infinite
 - [FEATURE] Add french language file
