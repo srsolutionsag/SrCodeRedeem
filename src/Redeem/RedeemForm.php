@@ -12,9 +12,9 @@ declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Redeem;
 
+use ILIAS\UI\Component\Input\Input;
 use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 use srag\Plugins\SrCodeRedeem\Helper\BaseForm;
-use ILIAS\UI\Component\Input\Field\Input;
 use srag\Plugins\SrCodeRedeem\Container;
 
 /**
@@ -42,7 +42,7 @@ class RedeemForm extends BaseForm
                     ->withRequired(false)
                     ->withAdditionalTransformation(
                         $this->container->dic()->refinery()->custom()->constraint(
-                            fn ($value): bool => $this->token_repository->isValidTokenString($value),
+                            fn($value): bool => $this->token_repository->isValidTokenString($value),
                             $this->translator()->txt('code_invalid')
                         )
                     );

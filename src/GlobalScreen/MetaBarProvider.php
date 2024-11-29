@@ -27,8 +27,10 @@ class MetaBarProvider extends AbstractStaticMetaBarPluginProvider
         $container = Container::getInstance();
         return [
             $this->meta_bar->topLegacyItem($this->if->identifier('redeem_code'))
-                           ->withVisibilityCallable(fn (): bool => !$container->accessHandler()->isAnonymous() && $container->dic()->user()->getId(
-                           ) !== 0)
+                           ->withVisibilityCallable(
+                               fn(): bool => !$container->accessHandler()->isAnonymous() && $container->dic()->user(
+                               )->getId() !== 0
+                           )
                            ->withSymbol(
                                $this->dic->ui()->factory()->symbol()->glyph()->add()
                            )

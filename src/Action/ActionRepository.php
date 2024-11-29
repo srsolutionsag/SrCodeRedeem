@@ -178,7 +178,7 @@ final class ActionRepository implements Repository
                     'message' => ['text', $result->getSummary()]
                 ]
             );
-        } catch (\Throwable $t) {
+        } catch (\Throwable) {
             // ignore
         }
     }
@@ -197,7 +197,7 @@ final class ActionRepository implements Repository
                     'message' => ['text', $result->getSummary()]
                 ]
             );
-        } catch (\Throwable $t) {
+        } catch (\Throwable) {
             // ignore
         }
     }

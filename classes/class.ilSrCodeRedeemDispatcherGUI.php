@@ -87,20 +87,13 @@ class ilSrCodeRedeemDispatcherGUI
         global $DIC;
         $call_history = $DIC->ctrl()->getCallHistory();
         $base_class = array_shift($call_history);
-        $base_class = strtolower($base_class['class'] ?? $base_class['cmdClass'] ?? '');
+        $base_class = strtolower((string) ($base_class['class'] ?? $base_class['cmdClass'] ?? ''));
 
-        switch ($base_class) {
-            // because (somehow) this class cannot be called by ilRepositoryGUI,
-            // all requests from there will be handled via ilUIPluginRouterGUI.
-            case strtolower(ilUIPluginRouterGUI::class):
-                return self::ORIGIN_TYPE_REPOSITORY;
-
-            case strtolower(ilAdministrationGUI::class):
-                return self::ORIGIN_TYPE_ADMINISTRATION;
-
-            default:
-                return self::ORIGIN_TYPE_UNKNOWN;
-        }
+        return match ($base_class) {
+            strtolower(ilUIPluginRouterGUI::class) => self::ORIGIN_TYPE_REPOSITORY,
+            strtolower(ilAdministrationGUI::class) => self::ORIGIN_TYPE_ADMINISTRATION,
+            default => self::ORIGIN_TYPE_UNKNOWN,
+        };
     }
 
     /**

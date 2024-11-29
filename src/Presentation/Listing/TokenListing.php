@@ -31,7 +31,6 @@ class TokenListing
     public const PAGE = 'page';
 
     private Factory $ui_factory;
-    private Repositories $repositories;
     private \ilCtrlInterface $ctrl;
     private \ilSrCrTranslator $translator;
     private SchemeExpiryDateComputer $scheme_expirations;
@@ -42,13 +41,12 @@ class TokenListing
     private $http;
 
     public function __construct(
-        Repositories $repositories
+        private Repositories $repositories
     ) {
         $container = Container::getInstance();
         $this->http = $container->dic()->http();
         $this->filter_service = $container->dic()->uiService()->filter();
         $this->ui_factory = $container->dic()->ui()->factory();
-        $this->repositories = $repositories;
         $this->translator = $container->translator();
         $this->ctrl = $container->dic()->ctrl();
     }

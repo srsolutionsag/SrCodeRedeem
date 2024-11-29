@@ -26,17 +26,12 @@ class Unit
 
     public static function mapUnitForDateTime(int $unit): string
     {
-        switch ($unit) {
-            case Unit::DAYS:
-                return 'day';
-            case Unit::WEEKS:
-                return 'week';
-            case Unit::MONTHS:
-                return 'month';
-            case Unit::YEARS:
-                return 'year';
-            default:
-                throw new \InvalidArgumentException('Invalid unit');
-        }
+        return match ($unit) {
+            Unit::DAYS => 'day',
+            Unit::WEEKS => 'week',
+            Unit::MONTHS => 'month',
+            Unit::YEARS => 'year',
+            default => throw new \InvalidArgumentException('Invalid unit'),
+        };
     }
 }

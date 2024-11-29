@@ -9,13 +9,11 @@
  *********************************************************************/
 
 declare(strict_types=1);
+
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
 use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
 use ILIAS\UI\Component\Input\Container\Form\Standard;
-
-use srag\Plugins\SrCodeRedeem\Redeem\RedeemForm;
-use srag\Plugins\SrCodeRedeem\Redeem\RedeemPerformer;
 use srag\Plugins\SrCodeRedeem\Revoke\RevokePerformer;
 
 /**

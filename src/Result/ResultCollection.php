@@ -15,7 +15,7 @@ namespace srag\Plugins\SrCodeRedeem\Result;
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
  */
-class ResultCollection
+class ResultCollection implements \Stringable
 {
     /**
      * @var Result[]
@@ -34,12 +34,12 @@ class ResultCollection
 
     public function getSucceeded(): array
     {
-        return array_filter($this->results, static fn (Result $result): bool => $result->hasSucceeded());
+        return array_filter($this->results, static fn(Result $result): bool => $result->hasSucceeded());
     }
 
     public function getFailed(): array
     {
-        return array_filter($this->results, static fn (Result $result): bool => !$result->hasSucceeded());
+        return array_filter($this->results, static fn(Result $result): bool => !$result->hasSucceeded());
     }
 
     // to string
@@ -47,7 +47,7 @@ class ResultCollection
     {
         return implode(
             "\n",
-            array_map(static fn (Result $result): string => $result->getSummary(), $this->results)
+            array_map(static fn(Result $result): string => $result->getSummary(), $this->results)
         );
     }
 }

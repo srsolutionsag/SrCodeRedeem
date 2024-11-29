@@ -13,6 +13,7 @@ use srag\Plugins\SrCodeRedeem\Revoke\RevokePerformer;
 use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
 use srag\Plugins\SrCodeRedeem\Container;
+use ILIAS\Cron\Schedule\CronJobScheduleType;
 
 /**
  * This is the entry point of the plugin-configuration.
@@ -66,9 +67,9 @@ class ilSrCodeRedeemWorkflowJob extends ilCronJob
         return true;
     }
 
-    public function getDefaultScheduleType(): int
+    public function getDefaultScheduleType(): CronJobScheduleType
     {
-        return ilCronJob::SCHEDULE_TYPE_IN_HOURS;
+        return CronJobScheduleType::SCHEDULE_TYPE_IN_HOURS;
     }
 
     public function getDefaultScheduleValue(): ?int

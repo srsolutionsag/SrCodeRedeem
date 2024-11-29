@@ -20,7 +20,6 @@ use ILIAS\UI\Component\Input\Container\Form\Standard;
 use ILIAS\UI\Component\MessageBox\MessageBox;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemForm;
-use ILIAS\GlobalScreen\Identification\PluginIdentificationProvider;
 use ILIAS\GlobalScreen\Identification\IdentificationProviderInterface;
 
 /**
@@ -29,13 +28,16 @@ use ILIAS\GlobalScreen\Identification\IdentificationProviderInterface;
 class ToolProvider extends AbstractDynamicToolPluginProvider
 {
     protected IdentificationProviderInterface $if;
+
     public function getToolsForContextStack(CalledContexts $called_contexts): array
     {
+        return []; // Currently disabled
+
         $container = Container::getInstance();
         return [
             $this->factory->tool($this->if->identifier('redeem'))
                           ->withTitle('Redeem')
-                          ->withContentWrapper(fn (): Legacy => $this->dic->ui()->factory()->legacy(
+                          ->withContentWrapper(fn(): Legacy => $this->dic->ui()->factory()->legacy(
                               $this->dic->ui()->renderer()->render(
                                   [
                                       // $this->getMessage($container),

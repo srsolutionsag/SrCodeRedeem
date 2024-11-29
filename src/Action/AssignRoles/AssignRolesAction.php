@@ -15,7 +15,7 @@ namespace srag\Plugins\SrCodeRedeem\Action\AssignRoles;
 use srag\Plugins\SrCodeRedeem\Action\BaseAction;
 use srag\Plugins\SrCodeRedeem\Action\Type;
 use srag\Plugins\SrCodeRedeem\Action\ActionOptions;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -74,7 +74,7 @@ class AssignRolesAction extends BaseAction
                         $this->translator()->txt('action_' . $this->getType())
                     )
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(fn ($v): self => $this)
+                        $this->createCustomTrafo(fn($v): self => $this)
                     );
     }
 }

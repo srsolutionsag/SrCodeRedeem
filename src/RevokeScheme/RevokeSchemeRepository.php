@@ -38,8 +38,6 @@ final class RevokeSchemeRepository implements Repository
         $this->serializer = new Serializer();
     }
 
-
-
     public function blank(): RevokeScheme
     {
         return new RelativeDate(); // this is the default

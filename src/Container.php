@@ -39,32 +39,32 @@ class Container extends \Pimple\Container
 
         $plugin ??= \ilSrCodeRedeemPlugin::getInstance();
 
-        $container['plugin'] = fn (): ?\ilSrCodeRedeemPlugin => $plugin;
+        $container['plugin'] = fn(): ?\ilSrCodeRedeemPlugin => $plugin;
 
-        $container['translator'] = fn (): Translator => new \ilSrCrTranslator();
+        $container['translator'] = fn(): Translator => new \ilSrCrTranslator();
 
-        $container['origin'] = fn (): int => \ilSrCodeRedeemDispatcherGUI::getOriginType();
+        $container['origin'] = fn(): int => \ilSrCodeRedeemDispatcherGUI::getOriginType();
 
-        $container['access_handler'] = fn (): \ilSrCrAccessHandler => new \ilSrCrAccessHandler(
+        $container['access_handler'] = fn(): \ilSrCrAccessHandler => new \ilSrCrAccessHandler(
             $DIC->rbac(),
             $DIC->user()
         );
-        $container['tab_manager'] = fn (Container $c): \ilSrCrTabManager => new \ilSrCrTabManager(
+        $container['tab_manager'] = fn(Container $c): \ilSrCrTabManager => new \ilSrCrTabManager(
             $c
         );
 
-        $container['dic'] = fn (): \ILIAS\DI\Container => $DIC;
+        $container['dic'] = fn(): \ILIAS\DI\Container => $DIC;
 
-        $container['repositories'] = fn (): Repositories => new Repositories();
+        $container['repositories'] = fn(): Repositories => new Repositories();
 
-        $container['handler_factory'] = fn (): Factory => new Factory();
+        $container['handler_factory'] = fn(): Factory => new Factory();
 
-        $container['redeem_performer'] = fn (): RedeemPerformer => new RedeemPerformer();
-        $container['revoke_performer'] = fn (): RevokePerformer => new RevokePerformer(true);
+        $container['redeem_performer'] = fn(): RedeemPerformer => new RedeemPerformer();
+        $container['revoke_performer'] = fn(): RevokePerformer => new RevokePerformer(true);
 
-        $container['action_factory'] = fn (): ActionFactory => new ActionFactory();
+        $container['action_factory'] = fn(): ActionFactory => new ActionFactory();
 
-        $container['revoke_scheme_factory'] = fn (): RevokeSchemeFactory => new RevokeSchemeFactory();
+        $container['revoke_scheme_factory'] = fn(): RevokeSchemeFactory => new RevokeSchemeFactory();
 
         parent::__construct($container);
     }

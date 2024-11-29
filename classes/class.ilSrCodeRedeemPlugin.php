@@ -9,8 +9,6 @@
  *********************************************************************/
 
 use srag\Plugins\SrCodeRedeem\GlobalScreen\MainBarProvider;
-use ILIAS\GlobalScreen\Provider\PluginProviderCollection;
-use ILIAS\GlobalScreen\Provider\ProviderCollection;
 use ILIAS\GlobalScreen\Scope\MainMenu\Provider\AbstractStaticPluginMainMenuProvider;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\GlobalScreen\MetaBarProvider;
@@ -18,6 +16,8 @@ use srag\Plugins\SrCodeRedeem\Batch\BatchRepository;
 use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 use srag\Plugins\SrCodeRedeem\Action\ActionRepository;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeRepository;
+use srag\Plugins\SrCodeRedeem\GlobalScreen\ToolProvider;
+use srag\Plugins\SrCodeRedeem\GlobalScreen\ModificationProvider;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -44,12 +44,8 @@ class ilSrCodeRedeemPlugin extends ilCronHookPlugin
         global $DIC;
         // $this->updateLanguages();
         if ($DIC->isDependencyAvailable('globalScreen')) {
-            $this->provider_collection = $this->provider_collection instanceof ProviderCollection
-                ? $this->provider_collection
-                : new PluginProviderCollection();
-
-            // $this->provider_collection->setToolProvider(new ToolProvider($DIC, $this));
-            // $this->provider_collection->setModificationProvider(new ModificationProvider($DIC, $this));
+            $this->provider_collection->setToolProvider(new ToolProvider($DIC, $this));
+            $this->provider_collection->setModificationProvider(new ModificationProvider($DIC, $this));
             $this->provider_collection->setMainBarProvider(new MainBarProvider($DIC, $this));
             $this->provider_collection->setMetaBarProvider(new MetaBarProvider($DIC, $this));
         }
@@ -92,14 +88,11 @@ class ilSrCodeRedeemPlugin extends ilCronHookPlugin
 
     public function getCronJobInstance($a_job_id): ilCronJob
     {
-        switch ($a_job_id) {
-            case ilSrCodeRedeemWorkflowJob::SRMS_WORKFLOW_JOB:
-                return new ilSrCodeRedeemWorkflowJob($this);
-            default:
-                throw new OutOfBoundsException("Unknown job id $a_job_id");
-        }
+        return match ($a_job_id) {
+            ilSrCodeRedeemWorkflowJob::SRMS_WORKFLOW_JOB => new ilSrCodeRedeemWorkflowJob($this),
+            default => throw new OutOfBoundsException("Unknown job id $a_job_id"),
+        };
     }
-
 
     protected function afterUninstall(): void
     {

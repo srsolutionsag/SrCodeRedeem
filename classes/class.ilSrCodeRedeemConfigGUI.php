@@ -8,8 +8,6 @@
  *
  *********************************************************************/
 
-require_once __DIR__ . "/../vendor/autoload.php";
-
 /**
  * @ilCtrl_isCalledBy ilSrCodeRedeemConfigGUI: ilObjComponentSettingsGUI
  */
@@ -19,7 +17,7 @@ class ilSrCodeRedeemConfigGUI extends ilPluginConfigGUI
      * Forwards the request to @param string $cmd
      * @throws ilCtrlException
      */
-    public function performCommand(/*string*/ $cmd): void
+    public function performCommand(string $cmd): void
     {
         global $DIC;
 

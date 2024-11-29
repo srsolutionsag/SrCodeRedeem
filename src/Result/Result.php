@@ -19,17 +19,12 @@ final class Result
 {
     public const SUCCESS = 1;
     public const FAILURE = 2;
-    private string $summary;
-
-    private int $status;
     private ?\DateTimeImmutable $date = null;
     private string $date_prefix = '';
     private string $date_suffix = '';
 
-    private function __construct(int $status, string $summary)
+    private function __construct(private int $status, private string $summary)
     {
-        $this->status = $status;
-        $this->summary = $summary;
     }
 
     public static function success(string $summary): self

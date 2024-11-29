@@ -14,7 +14,7 @@ namespace srag\Plugins\SrCodeRedeem\RevokeScheme\RelativeDate;
 
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeOptions;
 use srag\Plugins\SrCodeRedeem\Helper\FormElementHelper;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\Unit;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\BaseRevokeSchemeOption;
 
@@ -36,8 +36,6 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
      * @var int
      */
     private $unit = Unit::DAYS;
-
-
 
     public function importData(array $data): void
     {
@@ -76,7 +74,7 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
                                  ->withRequired(true)
                                  ->withValue($this->getAmount())
                                  ->withAdditionalTransformation(
-                                     $this->createCustomTrafo(function ($value) {
+                                     $this->createCustomTrafo(function ($value): static {
                                          $this->amount = (int) $value;
                                          return $this;
                                      })
@@ -96,7 +94,7 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
                                  ->withRequired(true)
                                  ->withValue($this->getUnit())
                                  ->withAdditionalTransformation(
-                                     $this->createCustomTrafo(function ($value) {
+                                     $this->createCustomTrafo(function ($value): static {
                                          $this->unit = (int) $value;
                                          return $this;
                                      })

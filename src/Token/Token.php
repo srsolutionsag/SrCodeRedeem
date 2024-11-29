@@ -21,26 +21,15 @@ class Token
 {
     use IdHolderHelper;
 
-    private ?string $token;
-    private ?\DateTimeImmutable $created;
-    private ?int $created_by;
-    private ?\DateTimeImmutable $modified;
-    private ?int $modified_by;
-
     public function __construct(
         ?int $id = null,
-        ?string $token = null,
-        ?\DateTimeImmutable $created = null,
-        ?int $created_by = null,
-        ?\DateTimeImmutable $modified = null,
-        ?int $modified_by = null
+        private ?string $token = null,
+        private ?\DateTimeImmutable $created = null,
+        private ?int $created_by = null,
+        private ?\DateTimeImmutable $modified = null,
+        private ?int $modified_by = null
     ) {
         $this->id = $id;
-        $this->token = $token;
-        $this->created = $created;
-        $this->created_by = $created_by;
-        $this->modified = $modified;
-        $this->modified_by = $modified_by;
     }
 
     public function withId(int $id): Token

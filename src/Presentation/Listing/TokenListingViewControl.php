@@ -17,16 +17,10 @@ namespace srag\Plugins\SrCodeRedeem\Presentation\Listing;
  */
 class TokenListingViewControl
 {
-    private array $filter_data;
-    private int $page;
-    private int $limit;
     private string $order_field = 'created';
 
-    public function __construct(array $filter_data, int $page, int $limit)
+    public function __construct(private array $filter_data, private int $page, private int $limit)
     {
-        $this->filter_data = $filter_data;
-        $this->page = $page;
-        $this->limit = $limit;
     }
 
     public function getFilterData(): array

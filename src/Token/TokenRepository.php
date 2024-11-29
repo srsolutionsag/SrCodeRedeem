@@ -94,7 +94,7 @@ class TokenRepository implements Repository
             new \DateTimeImmutable($row['created']),
             (int) $row['created_by'],
             new \DateTimeImmutable($row['modified']),
-            (int) $row['updated_by']
+            (int) ($row['updated_by'] ?? 0)
         );
     }
 
@@ -283,5 +283,16 @@ class TokenRepository implements Repository
         while ($row = $this->db->fetchAssoc($result)) {
             yield $this->get((int) $row['token_id']);
         }
+    }
+
+    public function hasUserRedeemedCodes(int $user_id): bool
+    {
+        $result = $this->db->queryF(
+            'SELECT token_id FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE user_id = %s',
+            ['integer'],
+            [$user_id]
+        );
+
+        return $result->numRows() > 0;
     }
 }

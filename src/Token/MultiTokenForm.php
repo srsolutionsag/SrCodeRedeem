@@ -15,24 +15,19 @@ namespace srag\Plugins\SrCodeRedeem\Token;
 use srag\Plugins\SrCodeRedeem\Action\ActionForm;
 use srag\Plugins\SrCodeRedeem\Helper\BaseForm;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeForm;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
  */
 class MultiTokenForm extends BaseForm
 {
-    private ActionForm $action_form;
-    private RevokeSchemeForm $validity_form;
-
     public function __construct(
-        ActionForm $formAction_form,
-        RevokeSchemeForm $validity_form,
+        private ActionForm $action_form,
+        private RevokeSchemeForm $validity_form,
         ?string $action = null
     ) {
         parent::__construct($action, $this->translator()->txt('create_tokens'));
-        $this->action_form = $formAction_form;
-        $this->validity_form = $validity_form;
     }
 
     public function asFormElement(): Input
@@ -51,11 +46,11 @@ class MultiTokenForm extends BaseForm
                  ),
             $this->action_form->asSection()
                               ->withAdditionalTransformation(
-                                  $this->createCustomTrafo(fn ($data) => $data[0])
+                                  $this->createCustomTrafo(fn($data) => $data[0])
                               ),
             $this->validity_form->asSection()
                                 ->withAdditionalTransformation(
-                                    $this->createCustomTrafo(fn ($data) => $data[0])
+                                    $this->createCustomTrafo(fn($data) => $data[0])
                                 ),
         ];
 

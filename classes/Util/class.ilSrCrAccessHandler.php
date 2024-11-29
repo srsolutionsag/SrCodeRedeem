@@ -14,26 +14,18 @@ use srag\Plugins\SrLifeCycleManager\Config\IConfig;
 
 class ilSrCrAccessHandler
 {
-    protected RBACServices $access;
-
     /**
      * @var IConfig
      */
     protected $config;
-
-    protected \ilObjUser $user;
 
     /**
      * @param RBACServices $access
      * @param IConfig      $config
      * @param ilObjUser    $user
      */
-    public function __construct(
-        RBACServices $access,
-        ilObjUser $user
-    ) {
-        $this->access = $access;
-        $this->user = $user;
+    public function __construct(protected RBACServices $access, protected \ilObjUser $user)
+    {
     }
 
     /**
@@ -63,7 +55,7 @@ class ilSrCrAccessHandler
 
         try {
             $participants = ilParticipants::getInstance($ref_id);
-        } catch (InvalidArgumentException $e) {
+        } catch (InvalidArgumentException) {
             return false;
         }
 

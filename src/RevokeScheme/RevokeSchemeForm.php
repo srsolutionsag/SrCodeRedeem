@@ -15,7 +15,7 @@ namespace srag\Plugins\SrCodeRedeem\RevokeScheme;
 use srag\Plugins\SrCodeRedeem\Helper\BaseForm;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\AbsoluteDate\AbsoluteDate;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RelativeDate\RelativeDate;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -62,7 +62,7 @@ class RevokeSchemeForm extends BaseForm
                     )
                     ->withValue($this->scheme->getType())
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($data) {
+                        $this->createCustomTrafo(function ($data): RevokeScheme {
                             return $this->scheme; // FSX remove
                             return $this->revoke_scheme_repository->store($this->scheme);
                         })
