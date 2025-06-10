@@ -62,10 +62,7 @@ class RevokeSchemeForm extends BaseForm
                     )
                     ->withValue($this->scheme->getType())
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($data): RevokeScheme {
-                            return $this->scheme; // FSX remove
-                            return $this->revoke_scheme_repository->store($this->scheme);
-                        })
+                        $this->createCustomTrafo(fn($data): RevokeScheme => $this->scheme)
                     );
     }
 }

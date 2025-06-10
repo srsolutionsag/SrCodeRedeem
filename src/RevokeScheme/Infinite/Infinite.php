@@ -70,8 +70,8 @@ class Infinite extends BaseRevokeScheme implements RevokeScheme
                         ],
                         $this->translator()->txt('revoke_scheme_' . $this->getType())
                     )->withAdditionalTransformation(
-                        $this->createCustomTrafo(fn($data): self => $this)
-                    );
+                $this->createCustomTrafo(fn($data): self => $this)
+            );
     }
 
     public function getExpiryDeclaration(Translator $translator): string

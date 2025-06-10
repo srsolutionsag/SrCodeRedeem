@@ -91,9 +91,6 @@ class ilSrCrRevokeGUI extends ilSrCrAbstractGUI
         );
     }
 
-    /**
-     * @return Standard
-     */
     protected function buildDateForm(): Standard
     {
         return $this->ui_factory->input()->container()->form()->standard(

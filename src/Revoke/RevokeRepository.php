@@ -39,7 +39,7 @@ class RevokeRepository
 
     public function getTokensToRevoke(): \Generator
     {
-        $now = new \DateTimeImmutable();
+        new \DateTimeImmutable();
         $tokens = $this->token_repository->getUnrevokedTokens();
         foreach ($tokens as $token) {
             foreach ($this->action_repository->getAssignments($token) as $action) {

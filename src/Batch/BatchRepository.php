@@ -108,7 +108,7 @@ class BatchRepository
 
     private function insert(Batch $batch): Batch
     {
-        $next_id = (int) $this->db->nextId(self::TABLE_NAME);
+        $next_id = $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(self::TABLE_NAME, [
             'id' => ['integer', $next_id],
             'title' => ['text', $batch->getTitle()],

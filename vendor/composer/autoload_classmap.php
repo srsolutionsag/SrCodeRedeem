@@ -35,6 +35,7 @@ return array(
     'srag\\Plugins\\SrCodeRedeem\\BasePerformer' => $baseDir . '/src/BasePerformer.php',
     'srag\\Plugins\\SrCodeRedeem\\Batch\\Batch' => $baseDir . '/src/Batch/Batch.php',
     'srag\\Plugins\\SrCodeRedeem\\Batch\\BatchRepository' => $baseDir . '/src/Batch/BatchRepository.php',
+    'srag\\Plugins\\SrCodeRedeem\\Config\\Config' => $baseDir . '/src/Config/Config.php',
     'srag\\Plugins\\SrCodeRedeem\\Container' => $baseDir . '/src/Container.php',
     'srag\\Plugins\\SrCodeRedeem\\GlobalScreen\\MainBarProvider' => $baseDir . '/src/GlobalScreen/MainBarProvider.php',
     'srag\\Plugins\\SrCodeRedeem\\GlobalScreen\\MetaBarProvider' => $baseDir . '/src/GlobalScreen/MetaBarProvider.php',

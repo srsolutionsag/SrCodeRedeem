@@ -50,6 +50,7 @@ class ComposerStaticInitccdf625a1051a75ff5aa9ab612f42b37
         'srag\\Plugins\\SrCodeRedeem\\BasePerformer' => __DIR__ . '/../..' . '/src/BasePerformer.php',
         'srag\\Plugins\\SrCodeRedeem\\Batch\\Batch' => __DIR__ . '/../..' . '/src/Batch/Batch.php',
         'srag\\Plugins\\SrCodeRedeem\\Batch\\BatchRepository' => __DIR__ . '/../..' . '/src/Batch/BatchRepository.php',
+        'srag\\Plugins\\SrCodeRedeem\\Config\\Config' => __DIR__ . '/../..' . '/src/Config/Config.php',
         'srag\\Plugins\\SrCodeRedeem\\Container' => __DIR__ . '/../..' . '/src/Container.php',
         'srag\\Plugins\\SrCodeRedeem\\GlobalScreen\\MainBarProvider' => __DIR__ . '/../..' . '/src/GlobalScreen/MainBarProvider.php',
         'srag\\Plugins\\SrCodeRedeem\\GlobalScreen\\MetaBarProvider' => __DIR__ . '/../..' . '/src/GlobalScreen/MetaBarProvider.php',

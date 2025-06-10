@@ -17,7 +17,6 @@ use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Repositories;
 use ILIAS\UI\Component\Table\PresentationRow;
 use ILIAS\UI\Component\Dropdown\Standard;
-use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeExpiryDateComputer;
 use ILIAS\UI\Component\Table\Presentation;
 use ILIAS\UI\Component\Input\Container\Filter\Filter;
 use srag\Plugins\SrCodeRedeem\Presentation\PresentationDTO;
@@ -33,7 +32,6 @@ class TokenListing
     private Factory $ui_factory;
     private \ilCtrlInterface $ctrl;
     private \ilSrCrTranslator $translator;
-    private SchemeExpiryDateComputer $scheme_expirations;
     private \ilUIFilterService $filter_service;
     /**
      * @var \ILIAS\DI\HTTPServices
@@ -51,9 +49,6 @@ class TokenListing
         $this->ctrl = $container->dic()->ctrl();
     }
 
-    /**
-     * @return int
-     */
     protected function determinePage(): int
     {
         return (int) ($this->http->request()->getQueryParams()[self::PAGE] ?? 0);
@@ -147,9 +142,6 @@ class TokenListing
         ];
     }
 
-    /**
-     * @return \Closure
-     */
     protected function getMapping(): \Closure
     {
         return function (
@@ -169,7 +161,7 @@ class TokenListing
             $action_info = [];
             foreach ($actions as $action) {
                 $revoke_scheme = $this->repositories->revokeSchemes()->getAssignment($action->getId());
-                if ($revoke_scheme !== null && $dto->getRedeemedOn() !== null) {
+                if ($dto->getRedeemedOn() !== null) {
                     $expiry_date = $revoke_scheme->computeExpiryDate($dto->getRedeemedOn())->format('d.m.Y');
                 } elseif ($revoke_scheme) {
                     $expiry_date = $revoke_scheme->getExpiryDeclaration($this->translator);

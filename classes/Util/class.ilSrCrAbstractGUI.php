@@ -1,4 +1,5 @@
 <?php
+
 /*********************************************************************
  * This Code is licensed under the GPL-3.0 License and is Part of a
  * ILIAS Plugin developed by sr solutions ag in Switzerland.
@@ -14,7 +15,6 @@ use ILIAS\Refinery\Factory as Refinery;
 use ILIAS\UI\Component\Component;
 use ILIAS\UI\Renderer;
 use ILIAS\UI\Factory;
-use srag\Plugins\SrCodeRedeem\Translator;
 use srag\Plugins\SrCodeRedeem\Container;
 
 /**
@@ -59,9 +59,6 @@ abstract class ilSrCrAbstractGUI
      * @var Configs
      */
     protected $config;
-    /**
-     * @var Translator
-     */
     protected \ilSrCrTranslator $translator;
 
     // ILIAS dependencies:
@@ -209,9 +206,6 @@ abstract class ilSrCrAbstractGUI
     /**
      * Returns the value for a given parameter-name from the requests
      * current GET parameters.
-     *
-     * @param string $parameter
-     * @return string|null
      */
     protected function getRequestParameter(string $parameter): ?string
     {
@@ -220,8 +214,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * Renders a given UI component to the current page (global template).
-     *
-     * @param Component $component
      */
     protected function render(Component $component): void
     {
@@ -239,8 +231,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * Helper function that redirects to the given object (ref-id).
-     *
-     * @param int $ref_id
      */
     protected function redirectToRefId(int $ref_id): void
     {
@@ -254,9 +244,7 @@ abstract class ilSrCrAbstractGUI
      * submitted ($_GET) and if so, the parameter will be appended or used for
      * the form-action.
      *
-     * @param string      $command
      * @param string|null $query_parameter
-     * @return string
      */
     protected function getFormAction(string $command, string $query_parameter = null): string
     {
@@ -283,8 +271,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * displays an error message for given lang-var on the next page (redirect).
-     *
-     * @param string $lang_var
      */
     protected function sendErrorMessage(string $lang_var): void
     {
@@ -293,8 +279,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * displays an error message for given lang-var on the current page.
-     *
-     * @param string $lang_var
      */
     protected function displayErrorMessage(string $lang_var): void
     {
@@ -303,8 +287,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * displays a success message for given lang-var on the next page (redirect).
-     *
-     * @param string $lang_var
      */
     protected function sendSuccessMessage(string $lang_var): void
     {
@@ -322,8 +304,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * displays an success message for given lang-var on the current page.
-     *
-     * @param string $lang_var
      */
     protected function displaySuccessMessage(string $lang_var): void
     {
@@ -332,8 +312,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * displays an info message for given lang-var on the next page (redirect).
-     *
-     * @param string $lang_var
      */
     protected function sendInfoMessage(string $lang_var): void
     {
@@ -342,8 +320,6 @@ abstract class ilSrCrAbstractGUI
 
     /**
      * displays an info message for given lang-var on the current page.
-     *
-     * @param string $lang_var
      */
     protected function displayInfoMessage(string $lang_var): void
     {
@@ -353,7 +329,6 @@ abstract class ilSrCrAbstractGUI
     /**
      * displays a message-toast for given lang-var and type on the current page.
      *
-     * @param string $lang_var
      * @param string $type (info|success|failure)
      */
     private function displayMessageToast(string $lang_var, string $type): void

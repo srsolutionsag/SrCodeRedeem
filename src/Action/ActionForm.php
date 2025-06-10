@@ -53,10 +53,7 @@ class ActionForm extends BaseForm
                     )
                     ->withValue($this->action->getType())
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($data): Action {
-                            return $this->action; // FSX remove
-                            return $this->action_repository->store($this->action);
-                        })
+                        $this->createCustomTrafo(fn($data): Action => $this->action)
                     );
     }
 }

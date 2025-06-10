@@ -8,7 +8,6 @@
  *
  *********************************************************************/
 
-use srag\Plugins\SrCodeRedeem\Config\General\GeneralConfigForm;
 use srag\Plugins\SrCodeRedeem\Import\ILIASCodes;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeType;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\Unit;
@@ -19,11 +18,6 @@ class ilSrCrGeneralConfigurationGUI extends ilSrCrAbstractGUI
     public const PARAM_WORKFLOW = 'workflow';
     public const CMD_TRIAGE_WORKFLOW = 'triageWorkflow';
     public const CMD_MIGRATE = 'migrate';
-
-    /**
-     * @var GeneralConfigForm
-     */
-    private $form;
     private ILIASCodes $ilias_codes_migration;
 
     public function __construct()

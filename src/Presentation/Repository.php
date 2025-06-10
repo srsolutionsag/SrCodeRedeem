@@ -29,10 +29,6 @@ class Repository
         $this->db = $container->dic()->database();
     }
 
-    /**
-     * @param array $filter_fields
-     * @return \ilDBStatement
-     */
     protected function buildQueryResult(
         array $filter_fields,
         ?string $order_field = null,

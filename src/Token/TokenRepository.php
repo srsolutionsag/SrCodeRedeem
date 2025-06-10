@@ -191,7 +191,7 @@ class TokenRepository implements Repository
 
     private function insert(Token $token): Token
     {
-        $next_id = (int) $this->db->nextId(self::TABLE_NAME);
+        $next_id = $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
             self::TABLE_NAME,
             [

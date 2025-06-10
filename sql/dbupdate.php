@@ -232,6 +232,7 @@ $ilDB->addPrimaryKey(
 <#10>
 <?php
 // Add Several Indices
+
 /** @var ilDBInterface $ilDB */
 $ilDB->addIndex('srcr_token_assignment', ['token_id'], 'i1');
 $ilDB->addIndex('srcr_token_assignment', ['user_id'], 'i2');

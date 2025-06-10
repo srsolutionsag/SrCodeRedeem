@@ -59,7 +59,7 @@ final class ActionRepository implements Repository
 
     private function insert(Action $action): Action
     {
-        $next_id = (int) $this->db->nextId(self::TABLE_NAME);
+        $next_id = $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
             self::TABLE_NAME,
             [
@@ -102,7 +102,7 @@ final class ActionRepository implements Repository
         Action $action,
         RevokeSchemeRepository $revoke_scheme_repository
     ): void {
-        $revoke_scheme = $revoke_scheme_repository->getAssignment($action->getId());
+        $revoke_scheme_repository->getAssignment($action->getId());
 
         $this->db->manipulateF(
             'DELETE FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE token_id = %s AND action_id = %s',

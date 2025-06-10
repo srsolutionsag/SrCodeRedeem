@@ -1,9 +1,9 @@
 <?php return array(
     'root' => array(
         'name' => 'srsolutions/srcoderedeem',
-        'pretty_version' => 'dev-release_7',
-        'version' => 'dev-release_7',
-        'reference' => '89edf2d148304e3545072e3c5c84e5228e1d65ee',
+        'pretty_version' => 'dev-release_9',
+        'version' => 'dev-release_9',
+        'reference' => 'd97293bc7d24e6dd98ab33647010ee461bcaf9a3',
         'type' => 'project',
         'install_path' => __DIR__ . '/../../',
         'aliases' => array(),
@@ -11,9 +11,9 @@
     ),
     'versions' => array(
         'srsolutions/srcoderedeem' => array(
-            'pretty_version' => 'dev-release_7',
-            'version' => 'dev-release_7',
-            'reference' => '89edf2d148304e3545072e3c5c84e5228e1d65ee',
+            'pretty_version' => 'dev-release_9',
+            'version' => 'dev-release_9',
+            'reference' => 'd97293bc7d24e6dd98ab33647010ee461bcaf9a3',
             'type' => 'project',
             'install_path' => __DIR__ . '/../../',
             'aliases' => array(),

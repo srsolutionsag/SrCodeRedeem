@@ -17,6 +17,7 @@ use srag\Plugins\SrCodeRedeem\Redeem\RedeemPerformer;
 use srag\Plugins\SrCodeRedeem\Action\ActionFactory;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeSchemeFactory;
 use srag\Plugins\SrCodeRedeem\Revoke\RevokePerformer;
+use srag\Plugins\SrCodeRedeem\Config\Config;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -65,6 +66,7 @@ class Container extends \Pimple\Container
         $container['action_factory'] = fn(): ActionFactory => new ActionFactory();
 
         $container['revoke_scheme_factory'] = fn(): RevokeSchemeFactory => new RevokeSchemeFactory();
+        $container['config'] = fn(): Config => new Config();
 
         parent::__construct($container);
     }
@@ -84,7 +86,7 @@ class Container extends \Pimple\Container
         return $this->offsetGet('origin');
     }
 
-    public function config(): Configs
+    public function config(): Config
     {
         return $this->offsetGet('config');
     }

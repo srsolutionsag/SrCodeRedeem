@@ -19,15 +19,14 @@ use ILIAS\GlobalScreen\Scope\Layout\Provider\AbstractModificationPluginProvider;
 use ILIAS\GlobalScreen\Scope\Layout\Factory\ContentModification;
 use ILIAS\UICore\PageContentProvider;
 use srag\Plugins\SrCodeRedeem\Container;
-use ILIAS\GlobalScreen\Identification\IdentificationFactory;
-use ILIAS\GlobalScreen\Identification\PluginIdentificationProvider;
+use ILIAS\GlobalScreen\Identification\IdentificationProviderInterface;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
  */
 class ModificationProvider extends AbstractModificationPluginProvider
 {
-    protected PluginIdentificationProvider $if;
+    protected IdentificationProviderInterface $if;
 
     public function isInterestedInContexts(): ContextCollection
     {
@@ -36,7 +35,10 @@ class ModificationProvider extends AbstractModificationPluginProvider
 
     public function getContentModification(CalledContexts $screen_context_stack): ?ContentModification
     {
-        return null; // Currently disabled
+        $container = Container::getInstance();
+        if (!$container->config()->isDesktopActive()) {
+            return null;
+        }
 
         $token_repo = Container::getInstance()->repositories()->tokens();
         if ($token_repo->hasUserRedeemedCodes($this->dic->user()->getId())) {

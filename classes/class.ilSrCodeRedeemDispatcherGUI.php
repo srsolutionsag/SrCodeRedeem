@@ -62,7 +62,6 @@ class ilSrCodeRedeemDispatcherGUI
                 break;
             case strtolower(self::class):
                 throw new LogicException(self::class . " MUST never be the executing class.");
-                break;
         }
 
         // if requests have other classes than the ilAdministrationGUI as
@@ -79,8 +78,6 @@ class ilSrCodeRedeemDispatcherGUI
      * current baseclass is crucial. The plugin will currently distinguish
      * between the administration and the repository. External origins
      * are not considered here.
-     *
-     * @return int
      */
     public static function getOriginType(): int
     {
@@ -101,10 +98,6 @@ class ilSrCodeRedeemDispatcherGUI
      *
      * This method can be used whenever a link to a command class of this plugin
      * is made from outside ilCtrl's current scope (e.g. MenuProvider)
-     *
-     * @param string $class
-     * @param string $cmd
-     * @return string
      */
     public static function getLinkTarget(string $class, string $cmd): string
     {
@@ -123,8 +116,6 @@ class ilSrCodeRedeemDispatcherGUI
      * required GET parameters are missing, they might throw an according
      * LogicException. This method therefore wraps the mechanism and catches
      * possible exceptions to display an on-screen message instead.
-     *
-     * @param string $class_name
      */
     protected function safelyForward(string $class_name): void
     {
@@ -147,9 +138,6 @@ class ilSrCodeRedeemDispatcherGUI
 
     /**
      * Helper function to nicely format the exception message to display on screen.
-     *
-     * @param Throwable $exception
-     * @return string
      */
     protected function getExceptionString(Throwable $exception): string
     {
