@@ -96,7 +96,9 @@ class AssignRolesOptions implements ActionOptions
         $roles = $this->getRoleOptions();
         $role_names = [];
         foreach ($this->role_ids as $role_id) {
-            $role_names[] = $roles[$role_id];
+            if (isset($roles[$role_id])) {
+                $role_names[] = $roles[$role_id];
+            }
         }
         return implode(', ', $role_names);
     }
