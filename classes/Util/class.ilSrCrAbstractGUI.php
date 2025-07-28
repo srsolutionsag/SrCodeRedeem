@@ -274,7 +274,11 @@ abstract class ilSrCrAbstractGUI
      */
     protected function sendErrorMessage(string $lang_var): void
     {
-        ilUtil::sendFailure($this->translator->txt($lang_var), true);
+        $this->global_template->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_FAILURE,
+            $this->translator->txt($lang_var),
+            true
+        );
     }
 
     /**
@@ -290,16 +294,11 @@ abstract class ilSrCrAbstractGUI
      */
     protected function sendSuccessMessage(string $lang_var): void
     {
-        $text = $this->translator->txt($lang_var);
-        if (method_exists(ilUtil::class, 'sendSuccess')) {
-            ilUtil::sendSuccess($text, true);
-        } else {
-            $this->container->dic()->ui()->mainTemplate()->setOnScreenMessage(
-                'success',
-                $text,
-                true
-            );
-        }
+        $this->container->dic()->ui()->mainTemplate()->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+            $this->translator->txt($lang_var),
+            true
+        );
     }
 
     /**
@@ -315,7 +314,11 @@ abstract class ilSrCrAbstractGUI
      */
     protected function sendInfoMessage(string $lang_var): void
     {
-        ilUtil::sendInfo($this->translator->txt($lang_var), true);
+        $this->global_template->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_INFO,
+            $this->translator->txt($lang_var),
+            true
+        );
     }
 
     /**
