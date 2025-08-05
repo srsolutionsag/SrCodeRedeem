@@ -1,5 +1,9 @@
 # Changelog
 
+## Version 3.0.2
+- [FIX] Replaced deprecated ilUtil usages
+- [FIX] Fixed undefined array key error in token overview
+
 ## Version 3.0.1
 - [FIX] General Code Update
 - [FIX] Performance Issue in Table
