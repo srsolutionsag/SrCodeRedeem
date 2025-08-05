@@ -59,7 +59,7 @@ class ModificationProvider extends AbstractModificationPluginProvider
         $this->addPanelToDashboard(
             $container->translator()->txt('redeem_code'),
             $redeem_form,
-            $container->translator()->txt($has_redeemed ? 'tool_message_always' : 'redeem_form')
+            $container->translator()->txt($has_redeemed ? 'tool_message_always' : 'tool_message')
         );
 
         return null;
