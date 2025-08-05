@@ -11,6 +11,7 @@ scheme_not_expired#:#The revoke scheme is not expired yet.
 revoke_scheme_relative_date_after_redeem#:#after redeem
 
 tool_message#:#You have not yet redeemed a code that gives you additional permissions on the platform. If you have such a code, you can redeem it here on the left under "Tools".
+tool_message_always#:#Redeem further codes here to obtain additional functions on the platform. If you have such a code, you can redeem it here on the left-hand side under “Tools”.
 
 number_of_tokens#:#Number of Tokens
 number_of_tokens_byline#:#The number of tokens that will be created.

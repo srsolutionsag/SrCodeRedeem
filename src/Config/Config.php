@@ -16,7 +16,7 @@ class Config
 {
     public function isDesktopActive(): bool
     {
-        return false;
+        return true;
     }
 
     public function isMetabarActive(): bool
@@ -26,6 +26,6 @@ class Config
 
     public function isToolActive(): bool
     {
-        return true;
+        return false;
     }
 }

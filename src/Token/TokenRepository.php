@@ -31,6 +31,7 @@ class TokenRepository implements Repository
     private \ilDBInterface $db;
     private CoreLikeTokenStringGenerator $generator;
     private array $id_cache = [];
+    private array $has_redeemed_cache = [];
 
     public function __construct()
     {
@@ -287,12 +288,16 @@ class TokenRepository implements Repository
 
     public function hasUserRedeemedCodes(int $user_id): bool
     {
+        if (isset($this->has_redeemed_cache[$user_id])) {
+            return $this->has_redeemed_cache[$user_id];
+        }
+
         $result = $this->db->queryF(
             'SELECT token_id FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE user_id = %s',
             ['integer'],
             [$user_id]
         );
 
-        return $result->numRows() > 0;
+        return $this->has_redeemed_cache[$user_id] = $result->numRows() > 0;
     }
 }

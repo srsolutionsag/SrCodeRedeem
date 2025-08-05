@@ -47,4 +47,12 @@ abstract class BaseForm implements FormElement
             $elements
         );
     }
+
+    public function asFormAsString(): string
+    {
+        return $this->getFormDependencies()->ui_renderer()->render(
+            $this->asForm()
+        );
+    }
+
 }

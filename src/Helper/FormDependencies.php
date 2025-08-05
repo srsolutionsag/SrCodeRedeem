@@ -12,6 +12,7 @@ declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Helper;
 
+use ILIAS\UI\Renderer;
 use ILIAS\Refinery\Factory;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Translator;
@@ -22,36 +23,20 @@ use Psr\Http\Message\ServerRequestInterface;
  */
 class FormDependencies
 {
-    /**
-     * @var ServerRequestInterface
-     */
-    protected $request;
-    /**
-     * @var Factory
-     */
-    protected $refinery;
-    /**
-     * @var \ILIAS\UI\Component\Input\Field\Factory
-     */
-    protected $field_factory;
-    /**
-     * @var Translator
-     */
-    protected $translator;
-    /**
-     * @var \ILIAS\UI\Factory
-     */
-    protected $ui_factory;
-    /**
-     * @var Container
-     */
-    protected $container;
+    private Renderer $ui_renderer;
+    protected ServerRequestInterface $request;
+    protected Factory $refinery;
+    protected \ILIAS\UI\Component\Input\Field\Factory $field_factory;
+    protected Translator $translator;
+    protected \ILIAS\UI\Factory $ui_factory;
+    protected Container $container;
 
     public function initFormDependencies(): void
     {
         $this->container = Container::getInstance();
         $this->translator = $this->container->translator();
         $this->ui_factory = $this->container->dic()->ui()->factory();
+        $this->ui_renderer = $this->container->dic()->ui()->renderer();
         $this->field_factory = $this->container->dic()->ui()->factory()->input()->field();
         $this->refinery = $this->container->dic()->refinery();
         $this->request = $this->container->dic()->http()->request();
@@ -75,6 +60,11 @@ class FormDependencies
     public function ui_factory(): \ILIAS\UI\Factory
     {
         return $this->ui_factory;
+    }
+
+    public function ui_renderer(): Renderer
+    {
+        return $this->ui_renderer;
     }
 
     public function container(): Container

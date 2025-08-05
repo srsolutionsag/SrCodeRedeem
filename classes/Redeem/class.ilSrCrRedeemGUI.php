@@ -45,11 +45,13 @@ class ilSrCrRedeemGUI extends ilSrCrAbstractGUI
         $redeem_form = new RedeemForm(
             $this->container->dic()->ctrl()->getFormAction($this)
         );
-        $form = $redeem_form->asForm()
-                            ->withRequest(
-                                $this->container->dic()->http()->request()
-                            );
+        $form = $redeem_form->asForm();
+
+        $form = $form->withRequest(
+            $this->container->dic()->http()->request()
+        );
         $data = $form->getData();
+
         if ($data === null) {
             $this->render($form);
             return;

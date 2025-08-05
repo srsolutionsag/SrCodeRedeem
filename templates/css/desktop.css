@@ -1,0 +1,17 @@
+#il_right_col .il-standard-form :is(label.control-label, div.col-sm-8) {
+    width: 100% !important;
+}
+
+#il_right_col .il-standard-form, #il_right_col .il-standard-form div, #il_right_col .il-standard-form label {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#il_right_col .il-standard-form {
+    padding-left: 0 !important;
+    padding-right: 0 !important;
+}
+
+#il_right_col .il-standard-form-header button {
+    display: none !important;
+}
