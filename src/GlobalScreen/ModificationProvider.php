@@ -27,7 +27,7 @@ use srag\Plugins\SrCodeRedeem\Redeem\RedeemForm;
  */
 class ModificationProvider extends AbstractModificationPluginProvider
 {
-    private const CSS = './Customizing/global/plugins/Services/Cron/CronHook/SrCodeRedeem/templates/css/tool_message.css';
+    private const CSS = './Customizing/global/plugins/Services/Cron/CronHook/SrCodeRedeem/templates/css/desktop.css';
     private const IL_RIGHT_COL = 'il_right_col';
     private const CONTAINER = self::IL_RIGHT_COL;
 
@@ -51,10 +51,6 @@ class ModificationProvider extends AbstractModificationPluginProvider
 
         $has_redeemed = $token_repo->hasUserRedeemedCodes($this->dic->user()->getId());
         $redeem_form = $this->getRedeemForm();
-
-        $this->dic->ui()->mainTemplate()->addCss(
-            './Customizing/global/plugins/Services/Cron/CronHook/SrCodeRedeem/templates/css/desktop.css'
-        );
 
         $this->addPanelToDashboard(
             $container->translator()->txt('redeem_code'),
