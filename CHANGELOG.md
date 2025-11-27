@@ -1,5 +1,14 @@
 # Changelog
 
+## Version 3.1.0
+- [FEATURE] Show Redeem-Form on Desktop (fixed)
+
+## Version 3.0.3
+- [FIX] wrong CSS path
+- [FIX] language variables
+- [FEATURE] Show Redeem-Form on Desktop
+- [FIX] compaitibility with Cron Service
+
 ## Version 3.0.2
 - [FIX] Replaced deprecated ilUtil usages
 - [FIX] Fixed undefined array key error in token overview
