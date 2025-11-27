@@ -17,15 +17,8 @@ namespace srag\Plugins\SrCodeRedeem\Token;
  */
 class TokenAssignment
 {
-    private int $token_id;
-    private int $user_id;
-    private \DateTimeImmutable $redeemed_at;
-
-    public function __construct(int $token_id, int $user_id, \DateTimeImmutable $redeemed_at)
+    public function __construct(private int $token_id, private int $user_id, private \DateTimeImmutable $redeemed_at)
     {
-        $this->token_id = $token_id;
-        $this->user_id = $user_id;
-        $this->redeemed_at = $redeemed_at;
     }
 
     public function getTokenId(): int

@@ -13,8 +13,8 @@ declare(strict_types=1);
 namespace srag\Plugins\SrCodeRedeem\Action;
 
 use srag\Plugins\SrCodeRedeem\Helper\BaseForm;
-use ILIAS\UI\Component\Input\Field\Input;
 use srag\Plugins\SrCodeRedeem\Action\AssignRoles\AssignRolesAction;
+use ILIAS\UI\Component\Input\Input;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -53,10 +53,7 @@ class ActionForm extends BaseForm
                     )
                     ->withValue($this->action->getType())
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($data) {
-                            return $this->action; // FSX remove
-                            return $this->action_repository->store($this->action);
-                        })
+                        $this->createCustomTrafo(fn($data): Action => $this->action)
                     );
     }
 }

@@ -10,7 +10,8 @@ revoke_dry_run_date#:#Simuliertes Datum
 scheme_not_expired:::Das Widerrufsschema ist noch nicht abgelaufen.
 revoke_scheme_relative_date_after_redeem#:#nach Einlösung
 
-tool_message#:#Sie haben noch keinen Code eingelöst, der Ihnen zusätzliche Berechtigungen auf der Plattform gibt. Wenn Sie einen solchen Code haben, können Sie ihn hier auf der linken Seite unter "Tools" einlösen.
+tool_message#:#Sie haben noch keinen Code eingelöst, der Ihnen zusätzliche Berechtigungen auf der Plattform gibt. Wenn Sie einen solchen Code haben, können Sie ihn hier einlösen.
+tool_message_always#:#Lösen Sie hier weitere Codes ein, um zusätzliche Funktionen auf der Plattform zu erhalten. Wenn Sie einen solchen Code haben, können Sie ihn hier einlösen.
 
 number_of_tokens#:#Anzahl Tokens
 number_of_tokens_byline#:#Die Anzahl der Token, die erstellt werden sollen.

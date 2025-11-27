@@ -19,15 +19,9 @@ class Batch
 {
     public const CONTEXT_ADMINISTRATION = 1;
     public const CONTEXT_CORE_IMPORT = 2;
-    protected ?int $id;
-    protected string $title;
-    protected int $context;
 
-    public function __construct(?int $id, string $title, int $context)
+    public function __construct(protected ?int $id, protected string $title, protected int $context)
     {
-        $this->id = $id;
-        $this->title = $title;
-        $this->context = $context;
     }
 
     public function getId(): ?int

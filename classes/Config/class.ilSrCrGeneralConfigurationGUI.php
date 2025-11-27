@@ -8,7 +8,6 @@
  *
  *********************************************************************/
 
-use srag\Plugins\SrCodeRedeem\Config\General\GeneralConfigForm;
 use srag\Plugins\SrCodeRedeem\Import\ILIASCodes;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeType;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\Unit;
@@ -19,17 +18,15 @@ class ilSrCrGeneralConfigurationGUI extends ilSrCrAbstractGUI
     public const PARAM_WORKFLOW = 'workflow';
     public const CMD_TRIAGE_WORKFLOW = 'triageWorkflow';
     public const CMD_MIGRATE = 'migrate';
-
-    /**
-     * @var GeneralConfigForm
-     */
-    private $form;
     private ILIASCodes $ilias_codes_migration;
+    private ilGlobalTemplateInterface $global_template;
 
     public function __construct()
     {
+        global $DIC;
         parent::__construct();
         $this->ilias_codes_migration = new ILIASCodes();
+        $this->global_template = $DIC->ui()->mainTemplate();
     }
 
     protected function index(): void
@@ -69,7 +66,11 @@ class ilSrCrGeneralConfigurationGUI extends ilSrCrAbstractGUI
         );
 
         $this->ilias_codes_migration->migrate($revoke_scheme);
-        ilUtil::sendSuccess($this->translator->txt("ilias_codes_migration_success"), true);
+        $this->global_template->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+            $this->translator->txt("ilias_codes_migration_success"),
+            true
+        );
         $this->ctrl->redirect($this, self::CMD_INDEX);
     }
 

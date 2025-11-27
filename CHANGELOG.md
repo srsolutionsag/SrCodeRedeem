@@ -1,12 +1,24 @@
 # Changelog
 
-## Version 2.0.0
+## Version 3.0.2
+- [FIX] Replaced deprecated ilUtil usages
+- [FIX] Fixed undefined array key error in token overview
 
+## Version 3.0.1
+- [FIX] General Code Update
+- [FIX] Performance Issue in Table
+
+## Version 3.0.0
+- [FEATURE] ILIAS 9 Support
+
+## Version 2.0.1
+- [FIX] support CLI installation
+
+## Version 2.0.0
 - [FEATURE] ILIAS 8 Support
 - [FIX] switched name Never to Infinite
 - [FEATURE] Add french language file
 - [FEATURE] Add italian language file
-
 
 ## [1.2.1]
 - [FIX] import local roles as well during ilias core codes migrtion
@@ -22,7 +34,8 @@
 - [FEATURE] Dry-Run Possibilities
 
 ## [1.1.1]
-- [FIX] Deletion of Token lead to missing revoke-scheme on other tokens of same batch
+- [FIX] Deletion of Token lead to missing revoke-scheme on other tokens of same
+  batch
 
 ## [1.1.0]
 - [FIX] error during reinstall

@@ -14,7 +14,7 @@ namespace srag\Plugins\SrCodeRedeem\RevokeScheme\AbsoluteDate;
 
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeOptions;
 use srag\Plugins\SrCodeRedeem\Helper\FormElementHelper;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\BaseRevokeSchemeOption;
 
 /**
@@ -66,7 +66,7 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
                         $this->absolute_date === null ? '' : $this->absolute_date->format(self::DATE_FORMAT)
                     )
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($value) {
+                        $this->createCustomTrafo(function ($value): static {
                             $this->absolute_date = $value instanceof \DateTimeImmutable
                                 ? $value
                                 : new \DateTimeImmutable((string) $value);

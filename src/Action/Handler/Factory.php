@@ -33,11 +33,9 @@ class Factory
 
     public function getHandlerForAction(Action $action): ActionHandler
     {
-        switch (true) {
-            case ($action instanceof AssignRolesAction):
-                return new AssignRolesHandler($this->container);
-            default:
-                throw new \InvalidArgumentException("No handler found for action " . get_class($action));
-        }
+        return match (true) {
+            $action instanceof AssignRolesAction => new AssignRolesHandler($this->container),
+            default => throw new \InvalidArgumentException("No handler found for action " . $action::class),
+        };
     }
 }

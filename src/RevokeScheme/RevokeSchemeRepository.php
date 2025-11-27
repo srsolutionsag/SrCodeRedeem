@@ -38,8 +38,6 @@ final class RevokeSchemeRepository implements Repository
         $this->serializer = new Serializer();
     }
 
-
-
     public function blank(): RevokeScheme
     {
         return new RelativeDate(); // this is the default
@@ -55,7 +53,7 @@ final class RevokeSchemeRepository implements Repository
 
     private function insert(RevokeScheme $scheme): RevokeScheme
     {
-        $next_id = (int) $this->db->nextId(self::TABLE_NAME);
+        $next_id = $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
             self::TABLE_NAME,
             [

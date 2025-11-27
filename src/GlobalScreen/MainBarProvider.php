@@ -38,7 +38,7 @@ class MainBarProvider extends AbstractStaticMainMenuPluginProvider
                            ->withTitle($container->translator()->txt('administrate_tokens'))
                            ->withAction($this->getTarget($container))
                            ->withParent($administration)
-                           ->withVisibilityCallable(fn (): bool => $container->accessHandler()->isAdministrator())
+                           ->withVisibilityCallable(fn(): bool => $container->accessHandler()->isAdministrator())
         ];
     }
 
@@ -47,6 +47,8 @@ class MainBarProvider extends AbstractStaticMainMenuPluginProvider
      */
     private function getTarget(Container $container): string
     {
+        // http://bin-educa.ilias.localhost/ilias.php?baseClass=iladministrationgui&cmdNode=2f:lo:zx:zy:103&cmdClass=ilSrCrTokenAdministrationGUI&cmd=index&ref_id=31&ctype=Services&cname=Cron&slot_id=crnhk&plugin_id=srcoderedeem&pname=SrCodeRedeem
+
         $ctrl = $container->dic()->ctrl();
         $ctrl->setParameterByClass(\ilObjComponentSettingsGUI::class, 'ref_id', 31);
 
@@ -55,6 +57,7 @@ class MainBarProvider extends AbstractStaticMainMenuPluginProvider
         $ctrl->setParameterByClass(\ilObjComponentSettingsGUI::class, 'cname', 'Cron');
         $ctrl->setParameterByClass(\ilObjComponentSettingsGUI::class, 'slot_id', 'crnhk');
         $ctrl->setParameterByClass(\ilObjComponentSettingsGUI::class, 'pname', 'SrCodeRedeem');
+        $ctrl->setParameterByClass(\ilObjComponentSettingsGUI::class, 'plugin_id', 'srcoderedeem');
 
         return $ctrl->getLinkTargetByClass(
             [
@@ -63,7 +66,8 @@ class MainBarProvider extends AbstractStaticMainMenuPluginProvider
                 \ilSrCodeRedeemConfigGUI::class,
                 \ilSrCodeRedeemDispatcherGUI::class,
                 \ilSrCrTokenAdministrationGUI::class
-            ]
+            ],
+            'index'
         );
     }
 }

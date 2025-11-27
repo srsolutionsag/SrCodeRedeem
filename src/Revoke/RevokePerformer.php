@@ -24,12 +24,9 @@ use srag\Plugins\SrCodeRedeem\Result\Result;
  */
 class RevokePerformer extends BasePerformer
 {
-    protected bool $dry_run;
-
-    public function __construct(bool $dry_run)
+    public function __construct(protected bool $dry_run)
     {
         parent::__construct();
-        $this->dry_run = $dry_run;
     }
 
     protected function handleSupersedingActions(

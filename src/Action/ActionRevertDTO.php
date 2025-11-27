@@ -21,17 +21,12 @@ use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
  */
 final class ActionRevertDTO
 {
-    private Token $token;
-    private TokenAssignment $assignment;
-    private Action $action;
-    private RevokeScheme $revoke_scheme;
-
-    public function __construct(Token $token, TokenAssignment $assignment, Action $action, RevokeScheme $revoke_scheme)
-    {
-        $this->token = $token;
-        $this->assignment = $assignment;
-        $this->action = $action;
-        $this->revoke_scheme = $revoke_scheme;
+    public function __construct(
+        private Token $token,
+        private TokenAssignment $assignment,
+        private Action $action,
+        private RevokeScheme $revoke_scheme
+    ) {
     }
 
     public function getToken(): Token

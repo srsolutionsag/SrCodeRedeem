@@ -229,3 +229,15 @@ $ilDB->addPrimaryKey(
     ['revoke_scheme_id', 'action_id']
 );
 ?>
+<#10>
+<?php
+// Add Several Indices
+
+/** @var ilDBInterface $ilDB */
+$ilDB->addIndex('srcr_token_assignment', ['token_id'], 'i1');
+$ilDB->addIndex('srcr_token_assignment', ['user_id'], 'i2');
+$ilDB->addIndex('srcr_batch_assignment', ['token_id'], 'i1');
+$ilDB->addIndex('srcr_batch_assignment', ['batch_id'], 'i2');
+$ilDB->addIndex('srcr_token', ['token'], 'i1');
+
+?>

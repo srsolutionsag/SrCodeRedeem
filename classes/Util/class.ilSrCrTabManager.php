@@ -1,4 +1,5 @@
 <?php
+
 /*********************************************************************
  * This Code is licensed under the GPL-3.0 License and is Part of a
  * ILIAS Plugin developed by sr solutions ag in Switzerland.
@@ -9,7 +10,6 @@
 
 declare(strict_types=1);
 
-use srag\Plugins\SrCodeRedeem\Translator;
 use srag\Plugins\SrCodeRedeem\Container;
 
 /**
@@ -32,9 +32,6 @@ class ilSrCrTabManager
     public const TAB_ADMINISTRATE_TOKENS = 'administrate_tokens';
     public const TAB_REVOKE_PERFORMER = 'revoke_performer';
     protected Container $container;
-    /**
-     * @var Translator
-     */
     protected \ilSrCrTranslator $translator;
 
     protected \ilSrCrAccessHandler $access_handler;
@@ -138,9 +135,6 @@ class ilSrCrTabManager
 
     /**
      * Shows a given tab-id as activated (can only be one at a time).
-     *
-     * @param string $tab_id
-     * @return self
      */
     public function setActiveTab(string $tab_id): self
     {
@@ -161,8 +155,6 @@ class ilSrCrTabManager
 
     /**
      * Returns whether the current user is in the administration context or not.
-     *
-     * @return bool
      */
     protected function inAdministration(): bool
     {
@@ -171,8 +163,6 @@ class ilSrCrTabManager
 
     /**
      * Returns whether the current user is in the repository context or not.
-     *
-     * @return bool
      */
     protected function inRepository(): bool
     {

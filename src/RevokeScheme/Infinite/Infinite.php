@@ -17,7 +17,7 @@ use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeOptions;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeType;
 use srag\Plugins\SrCodeRedeem\Helper\FormElementHelper;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 use srag\Plugins\SrCodeRedeem\Translator;
 
 /**
@@ -70,8 +70,8 @@ class Infinite extends BaseRevokeScheme implements RevokeScheme
                         ],
                         $this->translator()->txt('revoke_scheme_' . $this->getType())
                     )->withAdditionalTransformation(
-                        $this->createCustomTrafo(fn ($data): self => $this)
-                    );
+                $this->createCustomTrafo(fn($data): self => $this)
+            );
     }
 
     public function getExpiryDeclaration(Translator $translator): string

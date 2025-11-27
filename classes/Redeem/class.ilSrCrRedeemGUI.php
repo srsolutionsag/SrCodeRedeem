@@ -9,8 +9,8 @@
  *********************************************************************/
 
 declare(strict_types=1);
-use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 
+use srag\Plugins\SrCodeRedeem\Token\TokenRepository;
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemForm;
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemPerformer;
 
@@ -45,11 +45,13 @@ class ilSrCrRedeemGUI extends ilSrCrAbstractGUI
         $redeem_form = new RedeemForm(
             $this->container->dic()->ctrl()->getFormAction($this)
         );
-        $form = $redeem_form->asForm()
-                            ->withRequest(
-                                $this->container->dic()->http()->request()
-                            );
+        $form = $redeem_form->asForm();
+
+        $form = $form->withRequest(
+            $this->container->dic()->http()->request()
+        );
         $data = $form->getData();
+
         if ($data === null) {
             $this->render($form);
             return;

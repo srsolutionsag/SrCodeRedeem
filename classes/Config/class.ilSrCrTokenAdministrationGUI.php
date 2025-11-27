@@ -39,6 +39,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
      * @var \ILIAS\DI\HTTPServices
      */
     private $http;
+    private ilGlobalTemplateInterface $global_template;
 
     public function __construct()
     {
@@ -51,6 +52,7 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
         $this->repositories = $this->container->repositories();
         $this->response = $this->container->dic()->http()->response();
         $this->http = $this->container->dic()->http();
+        $this->global_template = $this->container->dic()->ui()->mainTemplate();
     }
 
     protected function index(): void
@@ -169,7 +171,11 @@ class ilSrCrTokenAdministrationGUI extends ilSrCrAbstractGUI
                 $this->repositories->revokeSchemes()
             );
         }
-        ilUtil::sendSuccess($this->translator->txt('token_deleted'), true);
+        $this->global_template->setOnScreenMessage(
+            ilGlobalTemplateInterface::MESSAGE_TYPE_SUCCESS,
+            $this->translator->txt('token_deleted'),
+            true
+        );
         $this->ctrl->redirect($this, self::CMD_INDEX);
     }
 

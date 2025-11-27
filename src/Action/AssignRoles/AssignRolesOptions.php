@@ -13,8 +13,8 @@ declare(strict_types=1);
 namespace srag\Plugins\SrCodeRedeem\Action\AssignRoles;
 
 use srag\Plugins\SrCodeRedeem\Action\ActionOptions;
-use ILIAS\UI\Component\Input\Field\Input;
 use srag\Plugins\SrCodeRedeem\Helper\FormElementHelper;
+use ILIAS\UI\Component\Input\Input;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>
@@ -56,7 +56,7 @@ class AssignRolesOptions implements ActionOptions
                         $this->translator()->txt('role_selection_byline')
                     )
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($value) {
+                        $this->createCustomTrafo(function ($value): static {
                             $this->role_ids = array_map('intval', $value);
                             return $this;
                         })
@@ -96,7 +96,9 @@ class AssignRolesOptions implements ActionOptions
         $roles = $this->getRoleOptions();
         $role_names = [];
         foreach ($this->role_ids as $role_id) {
-            $role_names[] = $roles[$role_id];
+            if (isset($roles[$role_id])) {
+                $role_names[] = $roles[$role_id];
+            }
         }
         return implode(', ', $role_names);
     }

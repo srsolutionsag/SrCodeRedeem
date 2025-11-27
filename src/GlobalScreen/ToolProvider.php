@@ -17,10 +17,8 @@ use ILIAS\GlobalScreen\ScreenContext\Stack\CalledContexts;
 use ILIAS\UI\Component\Legacy\Legacy;
 use ILIAS\GlobalScreen\ScreenContext\Stack\ContextCollection;
 use ILIAS\UI\Component\Input\Container\Form\Standard;
-use ILIAS\UI\Component\MessageBox\MessageBox;
 use srag\Plugins\SrCodeRedeem\Container;
 use srag\Plugins\SrCodeRedeem\Redeem\RedeemForm;
-use ILIAS\GlobalScreen\Identification\PluginIdentificationProvider;
 use ILIAS\GlobalScreen\Identification\IdentificationProviderInterface;
 
 /**
@@ -29,38 +27,34 @@ use ILIAS\GlobalScreen\Identification\IdentificationProviderInterface;
 class ToolProvider extends AbstractDynamicToolPluginProvider
 {
     protected IdentificationProviderInterface $if;
+
     public function getToolsForContextStack(CalledContexts $called_contexts): array
     {
         $container = Container::getInstance();
+        if (!$container->config()->isToolActive()) {
+            return [];
+        }
+
         return [
             $this->factory->tool($this->if->identifier('redeem'))
                           ->withTitle('Redeem')
-                          ->withContentWrapper(fn (): Legacy => $this->dic->ui()->factory()->legacy(
+                          ->withContentWrapper(fn(): Legacy => $this->dic->ui()->factory()->legacy(
                               $this->dic->ui()->renderer()->render(
                                   [
-                                      // $this->getMessage($container),
-                                      $this->buildRedeemForm($container)
+                                      $this->buildRedeemForm()
                                   ]
                               )
                           ))
         ];
     }
 
-    private function getMessage(Container $container): MessageBox
-    {
-        return $this->dic->ui()->factory()->messageBox()->info(
-            $container->translator()->txt('redeem_info')
-        );
-    }
-
-    private function buildRedeemForm(Container $container): Standard
+    private function buildRedeemForm(): Standard
     {
         $redeem_form = new RedeemForm(
             $this->dic->ctrl()->getFormActionByClass(
                 [\ilUIPluginRouterGUI::class, \ilSrCrRedeemGUI::class]
             )
         );
-
         return $redeem_form->asForm();
     }
 

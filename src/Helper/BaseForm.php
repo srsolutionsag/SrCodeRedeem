@@ -22,16 +22,11 @@ abstract class BaseForm implements FormElement
 {
     use FormElementHelper;
 
-    protected ?string $form_action;
-    protected ?string $title;
-
     public function __construct(
-        ?string $form_action = null,
-        ?string $title = null
+        protected ?string $form_action = null,
+        protected ?string $title = null
     ) {
         $this->getFormDependencies();
-        $this->form_action = $form_action;
-        $this->title = $title;
     }
 
     public function asSection(): Section
@@ -52,4 +47,12 @@ abstract class BaseForm implements FormElement
             $elements
         );
     }
+
+    public function asFormAsString(): string
+    {
+        return $this->getFormDependencies()->ui_renderer()->render(
+            $this->asForm()
+        );
+    }
+
 }

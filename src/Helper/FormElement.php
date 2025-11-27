@@ -12,7 +12,7 @@ declare(strict_types=1);
 
 namespace srag\Plugins\SrCodeRedeem\Helper;
 
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 
 /**
  * @author Fabian Schmid <fabian@sr.solutions>

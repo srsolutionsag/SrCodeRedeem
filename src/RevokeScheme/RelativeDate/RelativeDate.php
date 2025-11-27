@@ -16,7 +16,7 @@ use srag\Plugins\SrCodeRedeem\RevokeScheme\BaseRevokeScheme;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\RevokeScheme;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeOptions;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeType;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 use srag\Plugins\SrCodeRedeem\Helper\FormElementHelper;
 use srag\Plugins\SrCodeRedeem\Translator;
 
@@ -71,12 +71,14 @@ class RelativeDate extends BaseRevokeScheme implements RevokeScheme
                         $this->translator()->txt('revoke_scheme_' . $this->getType())
                     )
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(fn ($data): self => $this)
+                        $this->createCustomTrafo(fn($data): self => $this)
                     );
     }
 
     public function getExpiryDeclaration(Translator $translator): string
     {
-        return $this->options->getRelativeDateAsString() . ' ' . $translator->txt('revoke_scheme_relative_date_after_redeem');
+        return $this->options->getRelativeDateAsString() . ' ' . $translator->txt(
+                'revoke_scheme_relative_date_after_redeem'
+            );
     }
 }

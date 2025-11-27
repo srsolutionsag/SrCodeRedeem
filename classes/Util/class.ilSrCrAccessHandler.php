@@ -1,4 +1,5 @@
 <?php
+
 /*********************************************************************
  * This Code is licensed under the GPL-3.0 License and is Part of a
  * ILIAS Plugin developed by sr solutions ag in Switzerland.
@@ -14,32 +15,20 @@ use srag\Plugins\SrLifeCycleManager\Config\IConfig;
 
 class ilSrCrAccessHandler
 {
-    protected RBACServices $access;
-
     /**
      * @var IConfig
      */
     protected $config;
 
-    protected \ilObjUser $user;
-
     /**
-     * @param RBACServices $access
-     * @param IConfig      $config
-     * @param ilObjUser    $user
+     * @param IConfig $config
      */
-    public function __construct(
-        RBACServices $access,
-        ilObjUser $user
-    ) {
-        $this->access = $access;
-        $this->user = $user;
+    public function __construct(protected RBACServices $access, protected \ilObjUser $user)
+    {
     }
 
     /**
      * Checks if the current user is assigned the global administrator role.
-     *
-     * @return bool
      */
     public function isAdministrator(): bool
     {
@@ -51,9 +40,6 @@ class ilSrCrAccessHandler
 
     /**
      * Checks if the current user is administrator of the given object (ref-id).
-     *
-     * @param int $ref_id
-     * @return bool
      */
     public function isAdministratorOf(int $ref_id): bool
     {
@@ -63,7 +49,7 @@ class ilSrCrAccessHandler
 
         try {
             $participants = ilParticipants::getInstance($ref_id);
-        } catch (InvalidArgumentException $e) {
+        } catch (InvalidArgumentException) {
             return false;
         }
 
@@ -76,19 +62,14 @@ class ilSrCrAccessHandler
 
     /**
      * Checks if the current user is not logged in (anonymous).
-     *
-     * @return bool
      */
     public function isAnonymous(): bool
     {
-        return ((int) ANONYMOUS_USER_ID === (int) $this->user->getId());
+        return ((int) ANONYMOUS_USER_ID === $this->user->getId());
     }
 
     /**
      * Checks if the given user id matches the current user id.
-     *
-     * @param int $user_id
-     * @return bool
      */
     public function isCurrentUser(int $user_id): bool
     {

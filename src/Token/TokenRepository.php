@@ -31,6 +31,7 @@ class TokenRepository implements Repository
     private \ilDBInterface $db;
     private CoreLikeTokenStringGenerator $generator;
     private array $id_cache = [];
+    private array $has_redeemed_cache = [];
 
     public function __construct()
     {
@@ -94,7 +95,7 @@ class TokenRepository implements Repository
             new \DateTimeImmutable($row['created']),
             (int) $row['created_by'],
             new \DateTimeImmutable($row['modified']),
-            (int) $row['updated_by']
+            (int) ($row['updated_by'] ?? 0)
         );
     }
 
@@ -191,7 +192,7 @@ class TokenRepository implements Repository
 
     private function insert(Token $token): Token
     {
-        $next_id = (int) $this->db->nextId(self::TABLE_NAME);
+        $next_id = $this->db->nextId(self::TABLE_NAME);
         $this->db->insert(
             self::TABLE_NAME,
             [
@@ -283,5 +284,20 @@ class TokenRepository implements Repository
         while ($row = $this->db->fetchAssoc($result)) {
             yield $this->get((int) $row['token_id']);
         }
+    }
+
+    public function hasUserRedeemedCodes(int $user_id): bool
+    {
+        if (isset($this->has_redeemed_cache[$user_id])) {
+            return $this->has_redeemed_cache[$user_id];
+        }
+
+        $result = $this->db->queryF(
+            'SELECT token_id FROM ' . self::TABLE_NAME_ASSIGNMENT . ' WHERE user_id = %s',
+            ['integer'],
+            [$user_id]
+        );
+
+        return $this->has_redeemed_cache[$user_id] = $result->numRows() > 0;
     }
 }

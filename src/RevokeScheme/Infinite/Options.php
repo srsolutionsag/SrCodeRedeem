@@ -13,7 +13,7 @@ declare(strict_types=1);
 namespace srag\Plugins\SrCodeRedeem\RevokeScheme\Infinite;
 
 use srag\Plugins\SrCodeRedeem\RevokeScheme\SchemeOptions;
-use ILIAS\UI\Component\Input\Field\Input;
+use ILIAS\UI\Component\Input\Input;
 use srag\Plugins\SrCodeRedeem\Helper\FormElementHelper;
 use srag\Plugins\SrCodeRedeem\RevokeScheme\BaseRevokeSchemeOption;
 
@@ -50,7 +50,7 @@ class Options extends BaseRevokeSchemeOption implements SchemeOptions
                     ->withRequired(true)
                     ->withValue($this->checked)
                     ->withAdditionalTransformation(
-                        $this->createCustomTrafo(function ($value) {
+                        $this->createCustomTrafo(function ($value): static {
                             $this->checked = (bool) $value;
                             return $this;
                         })

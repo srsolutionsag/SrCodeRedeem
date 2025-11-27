@@ -29,10 +29,6 @@ class Repository
         $this->db = $container->dic()->database();
     }
 
-    /**
-     * @param array $filter_fields
-     * @return \ilDBStatement
-     */
     protected function buildQueryResult(
         array $filter_fields,
         ?string $order_field = null,
@@ -47,7 +43,11 @@ class Repository
             TokenRepository::TABLE_NAME_ASSIGNMENT . '.redeemed' => 'redeemed_at',
             BatchRepository::TABLE_NAME . '.id' => 'batch_id',
         ];
-        $field_list = array_map(fn (string $field, string $alias): string => $field . ' AS ' . $alias, array_keys($field_list), array_values($field_list));
+        $field_list = array_map(
+            fn(string $field, string $alias): string => $field . ' AS ' . $alias,
+            array_keys($field_list),
+            array_values($field_list)
+        );
 
         $query = 'SELECT ' . implode(', ', $field_list) . ' FROM ' . TokenRepository::TABLE_NAME . ' ';
         $query .= 'LEFT JOIN ' . TokenRepository::TABLE_NAME_ASSIGNMENT

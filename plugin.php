@@ -3,9 +3,9 @@
 require_once __DIR__ . "/vendor/autoload.php";
 
 $id = 'srcoderedeem';
-$version = '2.0.0';
-$ilias_min_version = '8.0';
-$ilias_max_version = '8.999';
+$version = '3.0.2';
+$ilias_min_version = '9.0';
+$ilias_max_version = '9.999';
 $responsible = 'sr.solutions';
 $responsible_mail = 'support@sr.solutions';
-$supports_cli_setup = false;
+$supports_cli_setup = true;

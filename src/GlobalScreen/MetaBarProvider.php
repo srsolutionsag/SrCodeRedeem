@@ -25,17 +25,23 @@ class MetaBarProvider extends AbstractStaticMetaBarPluginProvider
     public function getMetaBarItems(): array
     {
         $container = Container::getInstance();
+        if (!$container->config()->isMetabarActive()) {
+            return [];
+        }
+
         return [
             $this->meta_bar->topLegacyItem($this->if->identifier('redeem_code'))
-                           ->withVisibilityCallable(fn (): bool => !$container->accessHandler()->isAnonymous() && $container->dic()->user()->getId(
-                           ) !== 0)
+                           ->withVisibilityCallable(
+                               fn(): bool => !$container->accessHandler()->isAnonymous()
+                                   && $container->dic()->user()->getId() !== 0
+                           )
                            ->withSymbol(
                                $this->dic->ui()->factory()->symbol()->glyph()->add()
                            )
                            ->withLegacyContent(
                                $this->dic->ui()->factory()->legacy(
                                    $this->dic->ui()->renderer()->render(
-                                       $this->buildRedeemForm($container)
+                                       $this->buildRedeemForm()
                                    )
                                )
                            )
@@ -44,14 +50,13 @@ class MetaBarProvider extends AbstractStaticMetaBarPluginProvider
         ];
     }
 
-    private function buildRedeemForm(Container $container): Standard
+    private function buildRedeemForm(): Standard
     {
         $redeem_form = new RedeemForm(
             $this->dic->ctrl()->getFormActionByClass(
                 [\ilUIPluginRouterGUI::class, \ilSrCrRedeemGUI::class]
             )
         );
-
         return $redeem_form->asForm();
     }
 }
