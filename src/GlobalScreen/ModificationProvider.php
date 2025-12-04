@@ -79,8 +79,7 @@ class ModificationProvider extends AbstractModificationPluginProvider
         // Read the current content from the PageContentProvider
         $page = new PageContentProvider($this->dic);
         $reflection = new \ReflectionClass($page);
-        $property = $reflection->getProperty('content');
-        $property->setAccessible(true);
+        $property = $reflection->getProperty('content')->setAccessible(true);
         $current_content = $property->getValue($page);
 
         // Parse the HTML content to find the main content area

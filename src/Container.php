@@ -40,7 +40,7 @@ class Container extends \Pimple\Container
 
         $plugin ??= \ilSrCodeRedeemPlugin::getInstance();
 
-        $container['plugin'] = fn(): ?\ilSrCodeRedeemPlugin => $plugin;
+        $container['plugin'] = fn(): \ilSrCodeRedeemPlugin => $plugin;
 
         $container['translator'] = fn(): Translator => new \ilSrCrTranslator();
 

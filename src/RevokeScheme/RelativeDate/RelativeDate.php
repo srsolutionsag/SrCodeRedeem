@@ -78,7 +78,7 @@ class RelativeDate extends BaseRevokeScheme implements RevokeScheme
     public function getExpiryDeclaration(Translator $translator): string
     {
         return $this->options->getRelativeDateAsString() . ' ' . $translator->txt(
-                'revoke_scheme_relative_date_after_redeem'
-            );
+            'revoke_scheme_relative_date_after_redeem'
+        );
     }
 }
