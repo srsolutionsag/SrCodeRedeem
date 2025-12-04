@@ -1,5 +1,8 @@
 # Changelog
 
+## Version 4.0.0
+- [FEATURE] ILIAS 10 Support
+
 ## Version 3.1.0
 - [FEATURE] Show Redeem-Form on Desktop (fixed)
 
